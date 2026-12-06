@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - NusaPlay</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-body: #0B0F19;
+      --bg-sidebar: #131926;
+      --bg-surface: #131926;
+      --border-color: #283349;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent-purple: #6366F1;
+      --accent-cyan: #22D3EE;
+      --accent-green: #10B981;
+      --accent-orange: #F59E0B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      display: flex;
+      min-height: 100vh;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ================= SIDEBAR ================= */
+    .sidebar {
+      width: 240px;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border-color);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 8px;
+    }
+    .brand-icon {
+      width: 32px; height: 32px; background: linear-gradient(135deg, #6366F1, #8B5CF6);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.95rem; color: #fff;
+    }
+    .brand-text strong { display: block; font-size: 0.98rem; line-height: 1.2; }
+    .brand-text span { font-size: 0.72rem; color: var(--text-muted); }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 0.2s;
+    }
+    .nav-item:hover { background: rgba(255, 255, 255, 0.04); color: var(--text-primary); }
+    .nav-item.active {
+      background: linear-gradient(90deg, #818CF8, #6366F1);
+      color: #0B0F19;
+      font-weight: 700;
+    }
+
+    /* ================= MAIN PANEL ================= */
+    .admin-main {
+      flex: 1;
+      padding: 26px 32px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      overflow-x: hidden;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .top-bar h1 { font-size: 1.45rem; font-weight: 800; letter-spacing: 0.01em; }
+    .top-bar p { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+
+    .date-pill {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .kpi-icon {
+      width: 30px; height: 30px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .kpi-icon.purple { background: rgba(99, 102, 241, 0.15); color: #818CF8; }
+    .kpi-icon.blue { background: rgba(56, 189, 248, 0.15); color: #38BDF8; }
+    .kpi-icon.orange { background: rgba(245, 158, 11, 0.15); color: #FBBF24; }
+    .kpi-icon.green { background: rgba(16, 185, 129, 0.15); color: #34D399; }
+
+    .kpi-value { font-size: 1.45rem; font-weight: 800; color: var(--text-primary); }
+
+    /* Chart Card */
+    .chart-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .chart-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .chart-header h2 { font-size: 1rem; font-weight: 700; }
+    .chart-header p { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+    .growth-badge {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34D399;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .chart-container {
+      display: flex;
+      gap: 14px;
+      height: 185px;
+      padding-top: 10px;
+    }
+
+    .y-axis {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      padding-bottom: 22px;
+      text-align: right;
+    }
+
+    .bars-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bars-grid {
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border-color);
+      padding: 0 8px;
+      background-image: linear-gradient(to top, rgba(40, 51, 73, 0.35) 1px, transparent 1px);
+      background-size: 100% 33.3%;
+    }
+
+    .bar {
+      flex: 1;
+      max-width: 24px;
+      border-radius: 4px 4px 0 0;
+      background: #1C2538;
+      transition: opacity 0.2s;
+    }
+    .bar.highlight {
+      background: linear-gradient(180deg, #22D3EE 0%, #6366F1 100%);
+    }
+    .bar:hover { opacity: 0.85; }
+
+    .x-axis {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 8px 0;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* Recent Orders Table */
+    .table-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .table-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .table-header h2 { font-size: 1rem; font-weight: 700; }
+    .see-all { font-size: 0.8rem; font-weight: 600; color: #818CF8; }
+
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 600px;
+    }
+    th {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    td {
+      font-size: 0.84rem;
+      padding: 14px 12px;
+      border-bottom: 1px solid rgba(40, 51, 73, 0.6);
+      color: var(--text-secondary);
+    }
+    tr:last-child td { border-bottom: none; }
+    td.order-id { color: var(--text-primary); font-weight: 600; }
+    td.order-total { color: var(--text-primary); font-weight: 700; }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .status-pending { background: rgba(245, 158, 11, 0.16); color: #FBBF24; }
+    .status-paid { background: rgba(99, 102, 241, 0.18); color: #A5B4FC; }
+    .status-process { background: rgba(56, 189, 248, 0.15); color: #38BDF8; }
+    .status-shipped { background: rgba(16, 185, 129, 0.16); color: #34D399; }
+
+    .btn-detail {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-detail:hover { border-color: #475569; color: var(--text-primary); }
+
+    @media (max-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border-color); }
+      .sidebar-nav { flex-direction: row; overflow-x: auto; }
+      .nav-item { white-space: nowrap; }
+      .admin-main { padding: 20px 16px 40px; }
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <a href="index.html" class="sidebar-brand">
+      <div class="brand-icon">N</div>
+      <div class="brand-text">
+        <strong>NusaPlay</strong>
+        <span>Panel Admin</span>
+      </div>
+    </a>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active">Dashboard</a>
+      <a href="#" class="nav-item">Produk Game</a>
+      <a href="#" class="nav-item">Kategori</a>
+      <a href="#" class="nav-item">Pesanan</a>
+      <a href="#" class="nav-item">Pelanggan</a>
+      <a href="#" class="nav-item">Voucher</a>
+      <a href="#" class="nav-item">Banner</a>
+      <a href="#" class="nav-item">Laporan</a>
+      <a href="#" class="nav-item">Pengaturan</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN ADMIN PANEL -->
+  <main class="admin-main">
+    <div class="top-bar">
+      <div>
+        <h1>DASHBOARD</h1>
+        <p>Ringkasan performa toko game NusaPlay hari ini</p>
+      </div>
+      <div class="date-pill">29 Nov 2026</div>
+    </div>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span>Omzet Hari Ini</span>
+          <span class="kpi-icon purple">💳</span>
+        </div>
+        <div class="kpi-value">Rp 4.500.000</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span>Pesanan Baru</span>
+          <span class="kpi-icon blue">🛍️</span>
+        </div>
+        <div class="kpi-value">12</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span>Stok Menipis</span>
+          <span class="kpi-icon orange">⚠️</span>
+        </div>
+        <div class="kpi-value">3</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span>Pelanggan Baru</span>
+          <span class="kpi-icon green">👤</span>
+        </div>
+        <div class="kpi-value">8</div>
+      </div>
+    </section>
+
+    <!-- Grafik Penjualan 30 Hari -->
+    <section class="chart-card">
+      <div class="chart-header">
+        <div>
+          <h2>Grafik Penjualan 30 Hari</h2>
+          <p>Total 30 hari terakhir: Rp 142.850.000</p>
+        </div>
+        <span class="growth-badge">+18,4% vs bulan lalu</span>
+      </div>
+
+      <div class="chart-container">
+        <div class="y-axis">
+          <span>8 jt</span>
+          <span>5 jt</span>
+          <span>2 jt</span>
+          <span>0</span>
+        </div>
+        <div class="bars-area">
+          <div class="bars-grid">
+            <div class="bar" style="height: 55%;"></div>
+            <div class="bar" style="height: 62%;"></div>
+            <div class="bar" style="height: 50%;"></div>
+            <div class="bar highlight" style="height: 75%;"></div>
+            <div class="bar" style="height: 60%;"></div>
+            <div class="bar highlight" style="height: 82%;"></div>
+            <div class="bar" style="height: 58%;"></div>
+            <div class="bar highlight" style="height: 88%;"></div>
+            <div class="bar" style="height: 52%;"></div>
+            <div class="bar" style="height: 64%;"></div>
+            <div class="bar highlight" style="height: 92%;"></div>
+            <div class="bar" style="height: 66%;"></div>
+            <div class="bar highlight" style="height: 85%;"></div>
+            <div class="bar highlight" style="height: 96%;"></div>
+            <div class="bar highlight" style="height: 93%;"></div>
+          </div>
+          <div class="x-axis">
+            <span>1 Nov</span>
+            <span>8 Nov</span>
+            <span>15 Nov</span>
+            <span>22 Nov</span>
+            <span>29 Nov</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pesanan Terbaru -->
+    <section class="table-card">
+      <div class="table-header">
+        <h2>Pesanan Terbaru</h2>
+        <a href="#" class="see-all">Lihat Semua</a>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No. Pesanan</th>
+              <th>Nama Pelanggan</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th style="text-align:right;">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="order-id">#NP-261129-01</td>
+              <td>Budi Santoso</td>
+              <td class="order-total">Rp 1.157.000</td>
+              <td><span class="status-pill status-pending">Menunggu Pembayaran</span></td>
+              <td style="text-align:right;"><button type="button" class="btn-detail">Detail</button></td>
+            </tr>
+            <tr>
+              <td class="order-id">#NP-261129-02</td>
+              <td>Siti Rahmawati</td>
+              <td class="order-total">Rp 429.000</td>
+              <td><span class="status-pill status-paid">Dibayar</span></td>
+              <td style="text-align:right;"><button type="button" class="btn-detail">Detail</button></td>
+            </tr>
+            <tr>
+              <td class="order-id">#NP-261129-03</td>
+              <td>Andi Wijaya</td>
+              <td class="order-total">Rp 1.099.000</td>
+              <td><span class="status-pill status-process">Diproses</span></td>
+              <td style="text-align:right;"><button type="button" class="btn-detail">Detail</button></td>
+            </tr>
+            <tr>
+              <td class="order-id">#NP-261129-04</td>
+              <td>Dewi Lestari</td>
+              <td class="order-total">Rp 729.000</td>
+              <td><span class="status-pill status-shipped">Dikirim</span></td>
+              <td style="text-align:right;"><button type="button" class="btn-detail">Detail</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elden Ring: Shadow of the Erdtree (PS5) - NusaPlay</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-body: #0B0F19;
+      --bg-surface: #131926;
+      --bg-card-img: #222B3E;
+      --bg-input: #151C2C;
+      --border-color: #283349;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent-purple: #6366F1;
+      --accent-purple-hover: #4F46E5;
+      --accent-cyan: #22D3EE;
+      --accent-cyan-hover: #06B6D4;
+      --accent-orange: #F97316;
+      --star-yellow: #FBBF24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ================= STICKY HEADER ================= */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+      background: rgba(11, 15, 25, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(135deg, #6366F1, #8B5CF6);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 580px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 9px 40px 9px 18px;
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent-purple);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-secondary);
+      pointer-events: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      position: relative;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-surface);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: var(--accent-purple);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill {
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .pill:hover {
+      color: var(--text-primary);
+      background: var(--bg-surface);
+    }
+
+    .pill.active {
+      background: var(--accent-purple);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .pill.promo {
+      color: var(--accent-orange);
+    }
+
+    /* ================= MAIN DETAIL CONTENT ================= */
+    .main-content {
+      flex: 1;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 24px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a:hover {
+      color: var(--text-primary);
+    }
+
+    .breadcrumb span.current {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Product Detail Grid (2 Kolom Desktop, 1 Kolom Mobile) */
+    .product-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    /* Gallery Kolom Kiri */
+    .gallery-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .main-image-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: var(--bg-card-img);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+    }
+
+    .thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .thumb-box {
+      aspect-ratio: 1 / 1;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .thumb-box:hover {
+      border-color: #475569;
+    }
+
+    .thumb-box.active {
+      border: 1.5px solid var(--accent-purple);
+      background: #1A2234;
+    }
+
+    /* Info Kolom Kanan */
+    .info-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding-top: 4px;
+    }
+
+    .detail-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .detail-rating {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: -8px;
+    }
+
+    .detail-rating .star {
+      color: var(--star-yellow);
+    }
+
+    .detail-rating strong {
+      color: var(--text-primary);
+    }
+
+    /* Price Block */
+    .price-block {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .detail-price {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .detail-old-price {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .discount-badge {
+      background: rgba(249, 115, 22, 0.16);
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      color: #FB923C;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    /* Variant Selector */
+    .option-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-label {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .option-label span {
+      color: #818CF8;
+      font-weight: 600;
+    }
+
+    .variant-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .variant-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .variant-btn:hover {
+      border-color: #475569;
+      color: var(--text-primary);
+    }
+
+    .variant-btn.active {
+      background: rgba(99, 102, 241, 0.14);
+      border-color: var(--accent-purple);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Quantity Stepper */
+    .qty-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .qty-btn:hover {
+      background: #1E293B;
+      color: var(--text-primary);
+    }
+
+    .qty-value {
+      width: 38px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .stock-text {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Action Buttons */
+    .action-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .btn-cart {
+      background: var(--bg-surface);
+      border: 1px solid #3B4B6B;
+      color: var(--text-primary);
+      padding: 13px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-cart:hover {
+      background: #1E293B;
+      border-color: var(--accent-purple);
+    }
+
+    .btn-buy {
+      background: var(--accent-cyan);
+      border: none;
+      color: #0B0F19;
+      padding: 13px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-buy:hover {
+      background: var(--accent-cyan-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Secondary Links (Chat WA & Wishlist) */
+    .secondary-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding-top: 4px;
+    }
+
+    .sec-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #818CF8;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .sec-link.wishlist {
+      color: var(--text-secondary);
+    }
+
+    .sec-link:hover {
+      text-decoration: underline;
+    }
+
+    /* ================= TABS SECTION ================= */
+    .tabs-section {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 8px;
+    }
+
+    .tab-headers {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 10px 2px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-family: inherit;
+      cursor: pointer;
+      margin-bottom: -1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-secondary);
+    }
+
+    .tab-btn.active {
+      color: #818CF8;
+      border-bottom-color: var(--accent-purple);
+    }
+
+    .tab-panel {
+      display: none;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      max-width: 860px;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .spec-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 24px;
+      max-width: 600px;
+    }
+
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.84rem;
+    }
+
+    .spec-list li strong {
+      color: var(--text-primary);
+    }
+
+    /* ================= PRODUK SERUPA ================= */
+    .section-block {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .product-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .product-card:hover {
+      border-color: #3B4B6B;
+      transform: translateY(-3px);
+    }
+
+    .product-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3.4;
+      background: var(--bg-card-img);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .product-info {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .product-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .product-rating {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .star {
+      color: var(--star-yellow);
+    }
+
+    .product-price-row {
+      margin-top: 4px;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .price-current {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .price-old {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    /* ================= FOOTER ================= */
+    .footer {
+      width: 100%;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      padding: 36px 0 24px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .footer-brand p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 12px;
+      max-width: 340px;
+      line-height: 1.6;
+    }
+
+    .footer-address {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .contact-wa {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .social-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .payment-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pay-badge {
+      background: #1B2335;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 5px 11px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= RESPONSIVE MOBILE (390px) ================= */
+    @media (max-width: 960px) {
+      .product-detail-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .header-top {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .brand {
+        order: 1;
+      }
+
+      .header-actions {
+        order: 2;
+      }
+
+      .search-box {
+        order: 3;
+        flex: 1 1 100%;
+        max-width: 100%;
+      }
+
+      .main-content {
+        padding: 18px 16px 48px;
+        gap: 24px;
+      }
+
+      .detail-title {
+        font-size: 1.45rem;
+      }
+
+      .detail-price {
+        font-size: 1.5rem;
+      }
+
+      /* Di Mobile tombol Keranjang dan Beli Sekarang bertumpuk vertikal */
+      .action-buttons {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .spec-list {
+        grid-template-columns: 1fr;
+      }
+
+      .product-grid {
+        gap: 12px;
+      }
+
+      .product-info {
+        padding: 10px 12px 12px;
+      }
+
+      .product-title {
+        font-size: 0.84rem;
+      }
+
+      .price-current {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY HEADER -->
+  <header class="sticky-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a href="index.html" class="brand">
+          <div class="brand-icon">N</div>
+          <span>NusaPlay</span>
+        </a>
+
+        <div class="search-box">
+          <input type="text" placeholder="Cari game, voucher, atau gear..." />
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-btn" aria-label="Akun">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </button>
+
+          <button class="icon-btn" aria-label="Keranjang">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span class="cart-badge" id="headerCartCount">3</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-pills">
+        <a href="katalog.html" class="pill active">PS5</a>
+        <a href="katalog.html" class="pill">PC Games</a>
+        <a href="katalog.html" class="pill">Nintendo</a>
+        <a href="katalog.html" class="pill">Top-Up</a>
+        <a href="katalog.html" class="pill promo">Promo</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+      <a href="index.html">Beranda</a>
+      <span>›</span>
+      <a href="katalog.html">PS5</a>
+      <span>›</span>
+      <span class="current">Elden Ring: Shadow of the Erdtree</span>
+    </nav>
+
+    <!-- Product Detail Top Section -->
+    <section class="product-detail-grid">
+      <!-- Galeri Gambar -->
+      <div class="gallery-col">
+        <div class="main-image-box" id="mainPreview"></div>
+        <div class="thumb-grid">
+          <div class="thumb-box active" onclick="selectThumb(this)"></div>
+          <div class="thumb-box" onclick="selectThumb(this)"></div>
+          <div class="thumb-box" onclick="selectThumb(this)"></div>
+          <div class="thumb-box" onclick="selectThumb(this)"></div>
+        </div>
+      </div>
+
+      <!-- Informasi Produk & Pembelian -->
+      <div class="info-col">
+        <h1 class="detail-title">Elden Ring: Shadow of the Erdtree (PS5)</h1>
+
+        <div class="detail-rating">
+          <span class="star">★</span>
+          <strong>4.9</strong>
+          <span>• 340 ulasan</span>
+        </div>
+
+        <div class="price-block">
+          <span class="detail-price">Rp 699.000</span>
+          <span class="detail-old-price">Rp 849.000</span>
+          <span class="discount-badge">Hemat 18%</span>
+        </div>
+
+        <!-- Pilih Platform & Edisi -->
+        <div class="option-group">
+          <div class="option-label">
+            Pilih Platform & Edisi: <span id="selectedPlatformText">PS5 Disc</span>
+          </div>
+          <div class="variant-chips">
+            <button type="button" class="variant-btn active" onclick="selectVariant(this, 'PS5 Disc')">PS5 Disc</button>
+            <button type="button" class="variant-btn" onclick="selectVariant(this, 'PS5 Digital')">PS5 Digital</button>
+            <button type="button" class="variant-btn" onclick="selectVariant(this, 'PC Steam')">PC Steam</button>
+            <button type="button" class="variant-btn" onclick="selectVariant(this, 'Deluxe')">Deluxe</button>
+          </div>
+        </div>
+
+        <!-- Jumlah -->
+        <div class="option-group">
+          <div class="option-label">Jumlah</div>
+          <div class="qty-row">
+            <div class="qty-stepper">
+              <button type="button" class="qty-btn" onclick="updateQty(-1)">−</button>
+              <span class="qty-value" id="qtyValue">1</span>
+              <button type="button" class="qty-btn" onclick="updateQty(1)">+</button>
+            </div>
+            <span class="stock-text">Stok tersedia: 18 unit</span>
+          </div>
+        </div>
+
+        <!-- Tombol Aksi -->
+        <div class="action-buttons">
+          <button type="button" class="btn-cart" onclick="addToCart()">+ Keranjang</button>
+          <button type="button" class="btn-buy">BELI SEKARANG</button>
+        </div>
+
+        <!-- Chat & Wishlist -->
+        <div class="secondary-actions">
+          <a href="#" class="sec-link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span>Chat WhatsApp</span>
+          </a>
+
+          <button type="button" class="sec-link wishlist">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            <span>Wishlist</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabs: Deskripsi, Spesifikasi, Ulasan -->
+    <section class="tabs-section">
+      <div class="tab-headers">
+        <button type="button" class="tab-btn active" onclick="switchTab(this, 'tab-deskripsi')">Deskripsi</button>
+        <button type="button" class="tab-btn" onclick="switchTab(this, 'tab-spesifikasi')">Spesifikasi</button>
+        <button type="button" class="tab-btn" onclick="switchTab(this, 'tab-ulasan')">Ulasan (340)</button>
+      </div>
+
+      <div id="tab-deskripsi" class="tab-panel active">
+        <p>
+          Jelajahi Land of Shadow dalam ekspansi terbesar Elden Ring. Edisi ini mencakup game utama beserta ekspansi Shadow of the Erdtree dengan dukungan resolusi 4K 60fps dan fitur haptic feedback DualSense penuh.
+        </p>
+      </div>
+
+      <div id="tab-spesifikasi" class="tab-panel">
+        <ul class="spec-list">
+          <li><span>Platform</span><strong>PlayStation 5</strong></li>
+          <li><span>Region</span><strong>Region 3 / Asia (English)</strong></li>
+          <li><span>Publisher</span><strong>Bandai Namco Entertainment</strong></li>
+          <li><span>Genre</span><strong>Action RPG</strong></li>
+        </ul>
+      </div>
+
+      <div id="tab-ulasan" class="tab-panel">
+        <p><strong>4.9 / 5.0</strong> berdasarkan 340 ulasan terverifikasi dari pembeli NusaPlay.</p>
+      </div>
+    </section>
+
+    <!-- Produk Serupa -->
+    <section class="section-block">
+      <h2 class="section-title">Produk Serupa</h2>
+
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="product-thumb"></div>
+          <div class="product-info">
+            <h3 class="product-title">Black Myth: Wukong (PC)</h3>
+            <div class="product-rating"><span class="star">★</span> 4.9 <span>(142)</span></div>
+            <div class="product-price-row">
+              <span class="price-current">Rp 649.000</span>
+              <span class="price-old">Rp 799.000</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-thumb"></div>
+          <div class="product-info">
+            <h3 class="product-title">Cyberpunk 2077 Ultimate (PC)</h3>
+            <div class="product-rating"><span class="star">★</span> 4.8 <span>(215)</span></div>
+            <div class="product-price-row">
+              <span class="price-current">Rp 429.000</span>
+              <span class="price-old">Rp 649.000</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-thumb"></div>
+          <div class="product-info">
+            <h3 class="product-title">DualSense Controller Midnight</h3>
+            <div class="product-rating"><span class="star">★</span> 4.9 <span>(189)</span></div>
+            <div class="product-price-row">
+              <span class="price-current">Rp 1.099.000</span>
+              <span class="price-old">Rp 1.299.000</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-thumb"></div>
+          <div class="product-info">
+            <h3 class="product-title">Headset Gaming Wireless Pro</h3>
+            <div class="product-rating"><span class="star">★</span> 4.8 <span>(64)</span></div>
+            <div class="product-price-row">
+              <span class="price-current">Rp 899.000</span>
+              <span class="price-old">Rp 1.150.000</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand">
+            <div class="brand-icon">N</div>
+            <span>NusaPlay</span>
+          </a>
+          <p>
+            Toko game digital, kaset konsol original, dan perlengkapan gaming terpercaya di Indonesia.
+          </p>
+          <div class="footer-address">Jl. Senopati No. 88, Jakarta Selatan</div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Hubungi Kami</h4>
+          <div class="contact-wa">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span>WhatsApp: +62 812-3456-7890</span>
+          </div>
+          <div class="social-links">
+            <a href="#">Instagram</a>
+            <a href="#">Discord</a>
+            <a href="#">YouTube</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Metode Pembayaran</h4>
+          <div class="payment-badges">
+            <span class="pay-badge">QRIS</span>
+            <span class="pay-badge">BCA</span>
+            <span class="pay-badge">Mandiri</span>
+            <span class="pay-badge">GoPay</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © 2026 NusaPlay Indonesia. Hak cipta dilindungi.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let qty = 1;
+    let cartTotal = 3;
+
+    function selectThumb(el) {
+      document.querySelectorAll('.thumb-box').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function selectVariant(btn, label) {
+      document.querySelectorAll('.variant-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('selectedPlatformText').textContent = label;
+    }
+
+    function updateQty(delta) {
+      qty = Math.min(18, Math.max(1, qty + delta));
+      document.getElementById('qtyValue').textContent = qty;
+    }
+
+    function addToCart() {
+      cartTotal += qty;
+      document.getElementById('headerCartCount').textContent = cartTotal;
+    }
+
+    function switchTab(btn, panelId) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(panelId).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>

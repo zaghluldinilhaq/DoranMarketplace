@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NusaPlay - Toko Game Digital & Perlengkapan Gaming</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-body: #0B0F19;
+      --bg-surface: #131926;
+      --bg-card-img: #222B3E;
+      --bg-input: #151C2C;
+      --border-color: #283349;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent-purple: #6366F1;
+      --accent-purple-hover: #4F46E5;
+      --accent-cyan: #22D3EE;
+      --accent-cyan-hover: #06B6D4;
+      --accent-orange: #F97316;
+      --star-yellow: #FBBF24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Container Pembatas Lebar 1280px */
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ================= STICKY HEADER ================= */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+      background: rgba(11, 15, 25, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    /* Brand Logo */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(135deg, #6366F1, #8B5CF6);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    /* Search Bar */
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 580px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 9px 40px 9px 18px;
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent-purple);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-secondary);
+      pointer-events: none;
+    }
+
+    /* Header Actions */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      position: relative;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-surface);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: var(--accent-purple);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Nav Pills */
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill {
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .pill:hover {
+      color: var(--text-primary);
+      background: var(--bg-surface);
+    }
+
+    .pill.active {
+      background: var(--accent-purple);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .pill.promo {
+      color: var(--accent-orange);
+    }
+
+    /* ================= MAIN CONTENT ================= */
+    .main-content {
+      flex: 1;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 24px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      background: radial-gradient(circle at 80% 30%, #1E293B 0%, #131926 65%, #0F1522 100%);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 40px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 290px;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 480px;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(99, 102, 241, 0.18);
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      color: #A5B4FC;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-size: 2.15rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .hero-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .btn-cta {
+      display: inline-block;
+      background: var(--accent-cyan);
+      color: #0B0F19;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 11px 22px;
+      border-radius: 8px;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-cta:hover {
+      background: var(--accent-cyan-hover);
+      transform: translateY(-1px);
+    }
+
+    .hero-dots {
+      position: absolute;
+      bottom: 20px;
+      right: 28px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #334155;
+    }
+
+    .dot.active {
+      width: 20px;
+      background: var(--accent-cyan);
+    }
+
+    /* Section Header */
+    .section-block {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .see-all {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #818CF8;
+      transition: color 0.2s;
+    }
+
+    .see-all:hover {
+      color: #A5B4FC;
+    }
+
+    /* Kategori Populer */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .category-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .category-card:hover {
+      border-color: var(--accent-purple);
+      transform: translateY(-2px);
+    }
+
+    .category-card span {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .product-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .product-card:hover {
+      border-color: #3B4B6B;
+      transform: translateY(-3px);
+    }
+
+    .product-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3.4;
+      background: var(--bg-card-img);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .product-info {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .product-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .product-rating {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .star {
+      color: var(--star-yellow);
+    }
+
+    .product-price-row {
+      margin-top: 4px;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .price-current {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .price-old {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    /* Trust Badges (Keunggulan) */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 8px;
+    }
+
+    .trust-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .trust-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(99, 102, 241, 0.14);
+      color: #818CF8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .trust-text h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .trust-text p {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* ================= FOOTER ================= */
+    .footer {
+      width: 100%;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      padding: 36px 0 24px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .footer-brand p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 12px;
+      max-width: 340px;
+      line-height: 1.6;
+    }
+
+    .footer-address {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .contact-wa {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .social-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .payment-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pay-badge {
+      background: #1B2335;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 5px 11px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= RESPONSIVE MOBILE (390px) ================= */
+    @media (max-width: 960px) {
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .trust-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      /* Susunan Header Mobile sesuai Wireframe 390px */
+      .header-top {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .brand {
+        order: 1;
+      }
+
+      .header-actions {
+        order: 2;
+      }
+
+      .search-box {
+        order: 3;
+        flex: 1 1 100%;
+        max-width: 100%;
+      }
+
+      .main-content {
+        padding: 20px 16px 48px;
+        gap: 28px;
+      }
+
+      .hero-banner {
+        padding: 26px 22px;
+        min-height: 250px;
+      }
+
+      .hero-title {
+        font-size: 1.55rem;
+      }
+
+      .hero-desc {
+        font-size: 0.82rem;
+      }
+
+      .category-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
+      }
+
+      .category-card {
+        padding: 12px 6px;
+        gap: 6px;
+      }
+
+      .category-card span {
+        font-size: 0.72rem;
+      }
+
+      .product-grid {
+        gap: 12px;
+      }
+
+      .product-info {
+        padding: 10px 12px 12px;
+      }
+
+      .product-title {
+        font-size: 0.84rem;
+      }
+
+      .price-current {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY HEADER -->
+  <header class="sticky-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <!-- Brand -->
+        <a href="#" class="brand">
+          <div class="brand-icon">N</div>
+          <span>NusaPlay</span>
+        </a>
+
+        <!-- Search Bar -->
+        <div class="search-box">
+          <input type="text" placeholder="Cari game, voucher, atau gear..." />
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+
+        <!-- Icons -->
+        <div class="header-actions">
+          <button class="icon-btn" aria-label="Akun">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </button>
+
+          <button class="icon-btn" aria-label="Keranjang">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span class="cart-badge">3</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Pills -->
+      <nav class="nav-pills">
+        <a href="#" class="pill active">PS5</a>
+        <a href="#" class="pill">PC Games</a>
+        <a href="#" class="pill">Nintendo</a>
+        <a href="#" class="pill">Top-Up</a>
+        <a href="#" class="pill promo">Promo</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+      <div class="hero-content">
+        <span class="hero-badge">Winter Game Sale</span>
+        <h1 class="hero-title">Level Up Koleksi Game Kamu</h1>
+        <p class="hero-desc">
+          Diskon hingga 35% untuk game PS5, PC Steam key instan, dan perangkat gaming resmi.
+        </p>
+        <a href="#terlaris" class="btn-cta">Belanja Sekarang</a>
+      </div>
+      <div class="hero-dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </section>
+
+    <!-- Kategori Populer -->
+    <section class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">Kategori Populer</h2>
+      </div>
+      <div class="category-grid">
+        <a href="#" class="category-card">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+            <path d="M6 12h4"></path><path d="M8 10v4"></path>
+            <line x1="15" y1="13" x2="15.01" y2="13"></line>
+            <line x1="18" y1="11" x2="18.01" y2="11"></line>
+          </svg>
+          <span>PS5</span>
+        </a>
+
+        <a href="#" class="category-card">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+          <span>PC</span>
+        </a>
+
+        <a href="#" class="category-card">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="6" y1="12" x2="10" y2="12"></line>
+            <line x1="8" y1="10" x2="8" y2="14"></line>
+            <line x1="15" y1="13" x2="15.01" y2="13"></line>
+            <line x1="18" y1="11" x2="18.01" y2="11"></line>
+            <rect x="2" y="6" width="20" height="12" rx="6"></rect>
+          </svg>
+          <span>Switch</span>
+        </a>
+
+        <a href="#" class="category-card">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path>
+            <path d="M13 5v2"></path><path d="M13 17v2"></path><path d="M13 11v2"></path>
+          </svg>
+          <span>Voucher</span>
+        </a>
+
+        <a href="#" class="category-card">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+            <line x1="7" y1="7" x2="7.01" y2="7"></line>
+          </svg>
+          <span>Promo</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Produk Terlaris -->
+    <section class="section-block" id="terlaris">
+      <div class="section-header">
+        <h2 class="section-title">Produk Terlaris</h2>
+        <a href="#" class="see-all">Lihat Semua</a>
+      </div>
+
+      <div class="product-grid">
+        <!-- Card 1 -->
+        <article class="product-card">
+          <div class="product-thumb"></div>
+          <div class="product-info">
+            <h3 class="product-title">Elden Ring: Erdtree (PS5)</h3>
+            <div class="product-rating">
+              <span class="star">★</span> 4.9 <span>(340)</span>
+            </div>
+            <div class="product-price-row">
+              <span class="price-current">Rp 699.000</span>
+              <span class="price-old">Rp 849.000</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="product-card">
+          <div class="product-thumb"></div>
+          <div class="product-info">
+            <h3 class="product-title">Cyberpunk 2077 Ultimate (PC)</h3>
+            <div class="product-rating">
+              <span class="star">★</span> 4.8 <span>(215)</span>
+            </div>
+            <div class="product-price-row">
+              <span class="price-current">Rp 429.000</span>
+              <span class="price-old">Rp 649.000</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="product-card">
+          <div class="product-thumb"></div>
+          <div class="product-info">
+            <h3 class="product-title">DualSense Controller Midnight</h3>
+            <div class="product-rating">
+              <span class="star">★</span> 4.9 <span>(189)</span>
+            </div>
+            <div class="product-price-row">
+              <span class="price-current">Rp 1.099.000</span>
+              <span class="price-old">Rp 1.299.000</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="product-card">
+          <div class="product-thumb"></div>
+          <div class="product-info">
+            <h3 class="product-title">Steam Wallet Rp 250.000</h3>
+            <div class="product-rating">
+              <span class="star">★</span> 5.0 <span>(512)</span>
+            </div>
+            <div class="product-price-row">
+              <span class="price-current">Rp 245.000</span>
+              <span class="price-old">Rp 265.000</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Produk Terbaru -->
+    <section class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">Produk Terbaru</h2>
+        <a href="#" class="see-all">Lihat Semua</a>
+      </div>
+
+      <div class="product-grid">
+        <!-- Card 1 -->
+        <article class="product-card">
+          <div class="product-thumb"></div>
+          <div class="product-info">
+            <h3 class="product-title">Black Myth: Wukong (PC)</h3>
+            <div class="product-rating">
+              <span class="star">★</span> 4.9 <span>(142)</span>
+            </div>
+            <div class="product-price-row">
+              <span class="price-current">Rp 649.000</span>
+              <span class="price-old">Rp 799.000</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="product-card">
+          <div class="product-thumb"></div>
+          <div class="product-info">
+            <h3 class="product-title">EA Sports FC 26 (PS5)</h3>
+            <div class="product-rating">
+              <span class="star">★</span> 4.8 <span>(98)</span>
+            </div>
+            <div class="product-price-row">
+              <span class="price-current">Rp 799.000</span>
+              <span class="price-old">Rp 999.000</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="product-card">
+          <div class="product-thumb"></div>
+          <div class="product-info">
+            <h3 class="product-title">Zelda: Tears of the Kingdom</h3>
+            <div class="product-rating">
+              <span class="star">★</span> 5.0 <span>(205)</span>
+            </div>
+            <div class="product-price-row">
+              <span class="price-current">Rp 729.000</span>
+              <span class="price-old">Rp 849.000</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="product-card">
+          <div class="product-thumb"></div>
+          <div class="product-info">
+            <h3 class="product-title">Headset Gaming Wireless Pro</h3>
+            <div class="product-rating">
+              <span class="star">★</span> 4.8 <span>(64)</span>
+            </div>
+            <div class="product-price-row">
+              <span class="price-current">Rp 899.000</span>
+              <span class="price-old">Rp 1.150.000</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Keunggulan Layanan (Trust Badges) -->
+    <section class="trust-grid">
+      <div class="trust-card">
+        <div class="trust-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+        <div class="trust-text">
+          <h4>Kirim Kode Instan</h4>
+          <p>Key digital & voucher masuk otomatis dalam hitungan detik.</p>
+        </div>
+      </div>
+
+      <div class="trust-card">
+        <div class="trust-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+        </div>
+        <div class="trust-text">
+          <h4>Pembayaran Aman</h4>
+          <p>Verifikasi otomatis QRIS, Virtual Account, & E-Wallet.</p>
+        </div>
+      </div>
+
+      <div class="trust-card">
+        <div class="trust-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+        </div>
+        <div class="trust-text">
+          <h4>Garansi Resmi</h4>
+          <p>100% produk original dan garansi tukar unit 14 hari.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Kolom 1 -->
+        <div class="footer-brand">
+          <a href="#" class="brand">
+            <div class="brand-icon">N</div>
+            <span>NusaPlay</span>
+          </a>
+          <p>
+            Toko game digital, kaset konsol original, dan perlengkapan gaming terpercaya di Indonesia.
+          </p>
+          <div class="footer-address">Jl. Senopati No. 88, Jakarta Selatan</div>
+        </div>
+
+        <!-- Kolom 2 -->
+        <div class="footer-col">
+          <h4>Hubungi Kami</h4>
+          <div class="contact-wa">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span>WhatsApp: +62 812-3456-7890</span>
+          </div>
+          <div class="social-links">
+            <a href="#">Instagram</a>
+            <a href="#">Discord</a>
+            <a href="#">YouTube</a>
+          </div>
+        </div>
+
+        <!-- Kolom 3 -->
+        <div class="footer-col">
+          <h4>Metode Pembayaran</h4>
+          <div class="payment-badges">
+            <span class="pay-badge">QRIS</span>
+            <span class="pay-badge">BCA</span>
+            <span class="pay-badge">Mandiri</span>
+            <span class="pay-badge">GoPay</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © 2026 NusaPlay Indonesia. Hak cipta dilindungi.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

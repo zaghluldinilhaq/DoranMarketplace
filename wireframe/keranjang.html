@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keranjang Belanja - NusaPlay</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-body: #0B0F19;
+      --bg-surface: #131926;
+      --bg-card-img: #222B3E;
+      --bg-input: #151C2C;
+      --border-color: #283349;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent-purple: #6366F1;
+      --accent-cyan: #22D3EE;
+      --accent-cyan-hover: #06B6D4;
+      --accent-orange: #F97316;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Header */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+      background: rgba(11, 15, 25, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 0;
+    }
+    .header-inner { display: flex; flex-direction: column; gap: 12px; }
+    .header-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; flex-shrink: 0; }
+    .brand-icon {
+      width: 30px; height: 30px; background: linear-gradient(135deg, #6366F1, #8B5CF6);
+      border-radius: 7px; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.95rem; color: #fff;
+    }
+    .search-box { position: relative; flex: 1; max-width: 580px; }
+    .search-box input {
+      width: 100%; background: var(--bg-input); border: 1px solid var(--border-color);
+      border-radius: 999px; padding: 9px 40px 9px 18px; color: var(--text-primary);
+      font-size: 0.85rem; font-family: inherit; outline: none;
+    }
+    .search-icon { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--text-secondary); }
+    .header-actions { display: flex; align-items: center; gap: 14px; }
+    .icon-btn {
+      position: relative; background: transparent; border: none; color: var(--text-primary);
+      cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 6px; border-radius: 8px;
+    }
+    .cart-badge {
+      position: absolute; top: 0; right: 0; background: var(--accent-purple); color: #fff;
+      font-size: 0.65rem; font-weight: 700; width: 16px; height: 16px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-pills { display: flex; align-items: center; gap: 8px; overflow-x: auto; }
+    .pill {
+      padding: 5px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 500;
+      color: var(--text-secondary); white-space: nowrap;
+    }
+    .pill.active { background: var(--accent-purple); color: #fff; font-weight: 600; }
+    .pill.promo { color: var(--accent-orange); }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 24px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--text-muted); }
+    .breadcrumb span.current { color: var(--text-secondary); }
+    .page-title { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; }
+
+    /* Cart Two-Column Layout */
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 1fr 370px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .cart-items { display: flex; flex-direction: column; gap: 16px; }
+
+    .cart-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .cart-thumb {
+      width: 96px;
+      height: 96px;
+      border-radius: 10px;
+      background: var(--bg-card-img);
+      border: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+
+    .cart-card-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cart-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .item-name { font-size: 0.98rem; font-weight: 700; color: var(--text-primary); }
+    .item-variant { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+    .btn-delete {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+      transition: color 0.2s;
+    }
+    .btn-delete:hover { color: #EF4444; }
+
+    .cart-card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-body);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .qty-btn {
+      width: 30px; height: 30px; background: transparent; border: none;
+      color: var(--text-secondary); font-size: 0.95rem; font-weight: 600; cursor: pointer;
+    }
+    .qty-btn:hover { background: #1E293B; color: var(--text-primary); }
+    .qty-val { width: 32px; text-align: center; font-size: 0.85rem; font-weight: 600; }
+
+    .item-subtotal { font-size: 1rem; font-weight: 700; color: var(--text-primary); }
+
+    /* Summary Card */
+    .summary-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .summary-heading {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+    .summary-row strong { color: var(--text-primary); font-weight: 600; }
+
+    .voucher-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .voucher-group label { font-size: 0.78rem; color: var(--text-secondary); font-weight: 500; }
+    .voucher-input-row { display: flex; gap: 8px; }
+    .voucher-input-row input {
+      flex: 1;
+      background: var(--bg-body);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 9px 12px;
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .voucher-input-row input:focus { border-color: var(--accent-purple); }
+    .btn-apply {
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      color: #A5B4FC;
+      padding: 0 16px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .btn-apply:hover { background: var(--accent-purple); color: #fff; }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .summary-total span { font-size: 0.95rem; font-weight: 700; }
+    .summary-total strong { font-size: 1.35rem; font-weight: 800; color: var(--text-primary); }
+
+    .btn-checkout {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--accent-cyan);
+      color: #0B0F19;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 13px;
+      border-radius: 10px;
+      transition: background 0.2s;
+    }
+    .btn-checkout:hover { background: var(--accent-cyan-hover); }
+
+    /* Footer */
+    .footer {
+      width: 100%;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      padding: 36px 0 24px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .footer-brand p { font-size: 0.82rem; color: var(--text-secondary); margin-top: 12px; max-width: 340px; }
+    .footer-address { font-size: 0.78rem; color: var(--text-muted); margin-top: 8px; }
+    .footer-col h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 12px; }
+    .contact-wa { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 10px; }
+    .social-links { display: flex; gap: 14px; font-size: 0.8rem; color: var(--text-muted); }
+    .payment-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pay-badge {
+      background: #1B2335; border: 1px solid var(--border-color); border-radius: 6px;
+      padding: 5px 11px; font-size: 0.75rem; font-weight: 600; color: var(--text-secondary);
+    }
+    .footer-bottom { padding-top: 20px; text-align: center; font-size: 0.78rem; color: var(--text-muted); }
+
+    @media (max-width: 900px) {
+      .cart-layout { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+    }
+    @media (max-width: 640px) {
+      .container, .main-content { padding-left: 16px; padding-right: 16px; }
+      .header-top { flex-wrap: wrap; gap: 10px; }
+      .brand { order: 1; }
+      .header-actions { order: 2; }
+      .search-box { order: 3; flex: 1 1 100%; max-width: 100%; }
+      .cart-thumb { width: 76px; height: 76px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY HEADER -->
+  <header class="sticky-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a href="index.html" class="brand">
+          <div class="brand-icon">N</div>
+          <span>NusaPlay</span>
+        </a>
+        <div class="search-box">
+          <input type="text" placeholder="Cari game, voucher, atau gear..." />
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" aria-label="Akun">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </button>
+          <a href="keranjang.html" class="icon-btn" aria-label="Keranjang">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span class="cart-badge" id="navBadge">3</span>
+          </a>
+        </div>
+      </div>
+      <nav class="nav-pills">
+        <a href="katalog.html" class="pill active">PS5</a>
+        <a href="katalog.html" class="pill">PC Games</a>
+        <a href="katalog.html" class="pill">Nintendo</a>
+        <a href="katalog.html" class="pill">Top-Up</a>
+        <a href="katalog.html" class="pill promo">Promo</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <div>
+      <nav class="breadcrumb">
+        <a href="index.html">Beranda</a>
+        <span>›</span>
+        <span class="current">Keranjang Belanja</span>
+      </nav>
+      <h1 class="page-title" style="margin-top:6px;">Keranjang Belanja</h1>
+    </div>
+
+    <div class="cart-layout">
+      <!-- Daftar Item -->
+      <section class="cart-items" id="cartList">
+        <!-- Item 1 -->
+        <article class="cart-card" data-price="699000">
+          <div class="cart-thumb"></div>
+          <div class="cart-card-body">
+            <div class="cart-card-top">
+              <div>
+                <h2 class="item-name">Elden Ring: Erdtree (PS5)</h2>
+                <p class="item-variant">Varian: PS5 Disc, Region 3</p>
+              </div>
+              <button type="button" class="btn-delete" onclick="removeItem(this)" aria-label="Hapus item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="cart-card-bottom">
+              <div class="qty-stepper">
+                <button type="button" class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                <span class="qty-val">1</span>
+                <button type="button" class="qty-btn" onclick="changeQty(this, 1)">+</button>
+              </div>
+              <span class="item-subtotal">Rp 699.000</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 2 -->
+        <article class="cart-card" data-price="245000">
+          <div class="cart-thumb"></div>
+          <div class="cart-card-body">
+            <div class="cart-card-top">
+              <div>
+                <h2 class="item-name">Steam Wallet Rp 250.000</h2>
+                <p class="item-variant">Varian: Kode Digital IDR</p>
+              </div>
+              <button type="button" class="btn-delete" onclick="removeItem(this)" aria-label="Hapus item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="cart-card-bottom">
+              <div class="qty-stepper">
+                <button type="button" class="qty-btn" onclick="changeQty(this, -1)">−</button>
+                <span class="qty-val">2</span>
+                <button type="button" class="qty-btn" onclick="changeQty(this, 1)">+</button>
+              </div>
+              <span class="item-subtotal">Rp 490.000</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Ringkasan -->
+      <aside class="summary-card">
+        <h2 class="summary-heading">RINGKASAN</h2>
+
+        <div class="summary-row">
+          <span id="subtotalLabel">Subtotal (3 produk)</span>
+          <strong id="subtotalAmount">Rp 1.189.000</strong>
+        </div>
+
+        <div class="voucher-group">
+          <label for="voucherInput">Kode Voucher</label>
+          <div class="voucher-input-row">
+            <input type="text" id="voucherInput" placeholder="Masukkan kode promo" />
+            <button type="button" class="btn-apply" onclick="applyPromo()">Pakai</button>
+          </div>
+        </div>
+
+        <div class="summary-total">
+          <span>Total</span>
+          <strong id="grandTotal">Rp 1.189.000</strong>
+        </div>
+
+        <a href="checkout.html" class="btn-checkout">LANJUT CHECKOUT</a>
+      </aside>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand">
+            <div class="brand-icon">N</div>
+            <span>NusaPlay</span>
+          </a>
+          <p>Toko game digital, kaset konsol original, dan perlengkapan gaming terpercaya di Indonesia.</p>
+          <div class="footer-address">Jl. Senopati No. 88, Jakarta Selatan</div>
+        </div>
+        <div class="footer-col">
+          <h4>Hubungi Kami</h4>
+          <div class="contact-wa"><span>WhatsApp: +62 812-3456-7890</span></div>
+          <div class="social-links"><a href="#">Instagram</a><a href="#">Discord</a><a href="#">YouTube</a></div>
+        </div>
+        <div class="footer-col">
+          <h4>Metode Pembayaran</h4>
+          <div class="payment-badges">
+            <span class="pay-badge">QRIS</span><span class="pay-badge">BCA</span>
+            <span class="pay-badge">Mandiri</span><span class="pay-badge">GoPay</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 NusaPlay Indonesia. Hak cipta dilindungi.</div>
+    </div>
+  </footer>
+
+  <script>
+    let promoDiscount = 0;
+
+    function formatRp(num) {
+      return 'Rp ' + num.toLocaleString('id-ID');
+    }
+
+    function recalculate() {
+      let totalQty = 0;
+      let subtotal = 0;
+      document.querySelectorAll('.cart-card').forEach(card => {
+        const price = parseInt(card.dataset.price, 10);
+        const qty = parseInt(card.querySelector('.qty-val').textContent, 10);
+        const itemTotal = price * qty;
+        card.querySelector('.item-subtotal').textContent = formatRp(itemTotal);
+        totalQty += qty;
+        subtotal += itemTotal;
+      });
+      document.getElementById('navBadge').textContent = totalQty;
+      document.getElementById('subtotalLabel').textContent = `Subtotal (${totalQty} produk)`;
+      document.getElementById('subtotalAmount').textContent = formatRp(subtotal);
+      document.getElementById('grandTotal').textContent = formatRp(Math.max(0, subtotal - promoDiscount));
+    }
+
+    function changeQty(btn, delta) {
+      const valEl = btn.parentElement.querySelector('.qty-val');
+      const next = Math.max(1, parseInt(valEl.textContent, 10) + delta);
+      valEl.textContent = next;
+      recalculate();
+    }
+
+    function removeItem(btn) {
+      btn.closest('.cart-card').remove();
+      recalculate();
+    }
+
+    function applyPromo() {
+      const code = document.getElementById('voucherInput').value.trim();
+      if (code !== '') {
+        promoDiscount = 50000;
+        recalculate();
+      }
+    }
+  </script>
+</body>
+</html>
