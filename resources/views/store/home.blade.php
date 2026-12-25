@@ -10,7 +10,7 @@
                 $firstBanner = $banners->first();
             @endphp
             <div id="hero-slider" class="relative w-full min-h-[260px] md:min-h-[360px] flex items-center">
-                <img id="hero-img" src="{{ $firstBanner?->image_url ?? 'https://placehold.co/1200x400/131926/818CF8?text=DoranMarketplace' }}" alt="{{ $firstBanner?->title ?? 'Banner DoranMarketplace' }}" class="absolute inset-0 w-full h-full object-cover">
+                <img id="hero-img" src="{{ $firstBanner?->image_url ?? asset('images/banners/hero-winter.svg') }}" alt="{{ $firstBanner?->title ?? 'Banner DoranMarketplace' }}" class="absolute inset-0 w-full h-full object-cover">
                 <div class="absolute inset-0 bg-gradient-to-r from-surface/95 via-surface/75 to-surface/15"></div>
 
                 <div class="relative z-10 p-gutter-lg md:p-gutter-xl max-w-lg flex flex-col items-start gap-gutter-md">

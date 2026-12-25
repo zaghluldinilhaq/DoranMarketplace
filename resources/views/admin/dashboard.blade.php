@@ -36,7 +36,7 @@
         <div class="h-44 flex items-end gap-1 pt-4 border-b border-outline-variant pb-1">
             @foreach($chartDays as $day)
                 @php $pct = max(4, (int) round(($day['revenue'] / $maxRev) * 100)); @endphp
-                <div class="flex-1 flex flex-col items-center group relative">
+                <div class="flex-1 h-full flex flex-col justify-end items-center group relative">
                     <div class="w-full rounded-t bg-primary/80 group-hover:bg-accent transition-colors" style="height: {{ $pct }}%" title="{{ $day['label'] }}: {{ \App\Support\Money::rupiah($day['revenue']) }}"></div>
                 </div>
             @endforeach

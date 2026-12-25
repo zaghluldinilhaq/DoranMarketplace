@@ -87,7 +87,9 @@ class DatabaseSeeder extends Seeder
         Category::updateOrCreate(['slug' => 'steam-key'], ['name' => 'PC Steam Key', 'parent_id' => $pc->id, 'icon' => 'key']);
 
         // 4. Banner Slider Beranda (banners)
-        $heroImage = 'https://lh3.googleusercontent.com/aida/ALJJyrAlj4S0FGzCtkBvHRs2Y1LPTDc-Eu7PSSnszcGKJwu7jUp1n8ze91gE1JMamLItTA_JeDnJsNMJR0Vm0_fc1-43iQdlLzCUDrFIxXjxlnTFyt6j7zdWNFVD25Brxs_FdyetfgvmiaITqepyiAJD5XJr4tm0lNfyBOz5tTSEdaX2BqGF60qiGarDqxO2nuHLAhv_Q9i3DnY_3XjJxzwAasIPf5-jQkrgpJ8xpCwCJY6G7ZhO3On3QBn6C4o';
+        $heroImage = 'images/banners/hero-winter.svg';
+        $heroTopup = 'images/banners/hero-topup.svg';
+        $heroPreorder = 'images/banners/hero-preorder.svg';
 
         $banners = [
             [
@@ -103,7 +105,7 @@ class DatabaseSeeder extends Seeder
                 'title' => 'Top-Up & Voucher Instan 24 Jam',
                 'subtitle' => 'Steam Wallet, PlayStation Plus, dan Nintendo eShop masuk otomatis dalam hitungan detik.',
                 'badge_text' => 'Instan Delivery',
-                'image' => $heroImage,
+                'image' => $heroTopup,
                 'link' => '/katalog?kategori=topup',
                 'sort_order' => 2,
                 'is_active' => true,
@@ -112,7 +114,7 @@ class DatabaseSeeder extends Seeder
                 'title' => 'Pre-Order Judul AAA Terbaru',
                 'subtitle' => 'Dapatkan bonus DLC eksklusif dan pengiriman hari pertama ke seluruh Indonesia.',
                 'badge_text' => 'Pre-Order Resmi',
-                'image' => $heroImage,
+                'image' => $heroPreorder,
                 'link' => '/katalog?sort=terbaru',
                 'sort_order' => 3,
                 'is_active' => true,
@@ -124,15 +126,16 @@ class DatabaseSeeder extends Seeder
         }
 
         // 5. Produk, Foto, dan Varian (products, product_images, product_variants)
-        $imgElden = 'https://lh3.googleusercontent.com/aida/ALJJyrC9yTZijA-QaabpEtbeaxJruVZRMEUeOa9U82yAc_MxuzGOJSTxwNtgw8gU-sLzXg4i0Esrd7XcSxyvct_UbJOs55XwjVNkXJDXffxx-LVHrJDsYeHBkX3MD2aWIPTqig_Rg1my5UtEqDgirmAd3iZsGeWXuDXDtoAcKO_CGpvZe_yrxnX7kzuy_8xgDWD7LCbtzYLas7M5KoZkap5t9ELUa5uj8jAQG9Gk51V49nRO3hXr2NUE6i7y';
-        $imgCyberpunk = 'https://lh3.googleusercontent.com/aida/ALJJyrCPidDowcRI79o-u49eAMHkTtcA-Pa0uziBUV-hz4KlnKz8i-b-v6lKjKowyyRRz_JE8NZts8G05wmCbYlh9Jbg2exrwOWqmo4E0b5E1yB1XKPMR1iZoKOrISjMXLFFc45_LHlxSPixSmF1y4m7t3YTSfvObfUetsiMmkhnl_wxZgkEDc9QmGz1vp4m7evEiKK_vPY2PNoXVC0RGKlbyHFcJmd_dnn5QzDWCpuAsZ878XHoX_Ozww';
-        $imgDualSense = 'https://lh3.googleusercontent.com/aida/ALJJyrAx_9sPan2dwiFB7_R1nfQDk01dzILgaQGNLA9dpvoRkyYJOaujzK41_FVFj9nzNkxETbSi8KotmaMpDmRy3GGkoiMIRRLwAP7CQia9uWe01LwcFLiIzskbUHgnrRYJerc0L3Tb_uSqE5PgcyNWVYc3xtmi55Hs085L_hlDSr-JyY8D3q8QtmbXCAH2_e2Zlm1ONuMctYTmRojBP-zBTPO3Onu8jaqvVJ_m9gGJytMSP_P5gZwPPOmi';
-        $imgSteam = 'https://lh3.googleusercontent.com/aida/ALJJyrA_wDAj3-kgvv3ScmZSGcoX7VwzfWNrMQ8ZjajvMcbj479mSb0w-M8hG_ot-VsBDMlsn6Tv0-8-WVVPHCNKMCCJbBX7a5kO_CjopQe5xcQqCiy0ehJJjq9p0ebKT2MGbAMaQzY9u34tvuSp6IhsZUBkuNVJAdTlR9Ff7FNGXi_XPl8yZIDXs1URGr1W9-7gIQ8ykGxcXx60j-A2Rqqz6VxscNGPKBil__D901I6hBqUl6zMW-vUwjDZ4m9Q';
-        $imgWukong = 'https://lh3.googleusercontent.com/aida/ALJJyrApppCuGnwO38n7bBGyRJRNT-Wau-5nCQsmpiSZYFdBs06FdzlH1zLdVufBuPvCVfrm8cwAYstwrXCfXeNtIniF_4LaWsK-3QfDekkR-BKNFjD1dkNcisLUYBs6fKQhj2n1ahVWrmnPvizKmXW5Oc7n2E1Dkhq0nNLZZRFl6qrK8afpwGtlVzoWP8Q6wBGPc9pufhQLEh2cntZ6dM12zATgJiffDwI6S7mL_REStyGIymojs_U-XvI-';
-        $imgFc26 = 'https://lh3.googleusercontent.com/aida/ALJJyrA2MJVaY47z55F9wTTXD0OvW4w2LWO8ELzHOp8YK-DmmmJlADbrrwqfnMnkrujzo6owXoKuot7MzjDJfFkClBPv-2s5nLHCh0_p2IsWQ5MarMhBnmMmci3AakjgOgnaxHM7e8-82As99L-_Pnk6w71QcKLGQJOYr_-M5guRBhZr2kIYGZyy2OyNNidmDVKznyAU4eZ53UicbPCuq9YAcoo7zloDj7dsnaJHPUEyK-jJN27B1_izYQ';
-        $imgZelda = 'https://lh3.googleusercontent.com/aida/ALJJyrA9ligtrRZZl3TFFwVkx71irQi_ouoISoYLaC2ZHBgIAJUtijk3EXZgPUjo-XLp6YvKwC6HMG7XScgG9RknA6bLZdzRbGbNXXsVlt5vCZN8D4XDveYeiR8eDLBtX5vQvkX9uWQBE4zS0hhPBD0W-geCCgZBvxLY-JtLhmk4bExAE0-G0fckHjeXE3zpVllT82ywqRQRMmjbLn8IohV7AtBHhsB-8DUBVZI1uHBSBDvDU1l30fyTSyRJY2vN';
-        $imgHeadset = 'https://lh3.googleusercontent.com/aida/ALJJyrDQFw3VsqtgQP649Y4s39PcAPQ96TzkRRE7l3NfBrANA9aSh5BSTxk6JGt5Cw127USjokp0iazsn6rLT-8i_6Wi37_lUy1_5dC3xL0u82TzrNoF1QKxnUhB8iK8WeCqpz42MhKZke8R-xZ22m02lZPyNRTv3OdcJlGBXn38inbFq1h1RffyTkDdC-pls1QBc0jlrEFvB88KOwmkdsoH1W_0eqdkh0FZ9RDaxrfF9pYDWhSlzB3Q3iDyG3I';
-        $imgSwitch = 'https://lh3.googleusercontent.com/aida/ALJJyrB83oXN3cEcjn_xZxQX8Z8UlNZ3x2Akcv4d6Ghx7_0cNNJtC481ryxHm3HdopJkUzH0LUtDk58GY9uAnMtpXRndEiCQAxYjHnwhTGWsewsmo75s-ZEliE5uY1tm5lgZVomx_oDDSt3AAWV6xMaUVNmuvwW7bd7U8HchWb6q6EPPpniUvsge1iKG48tL-MxCmmkYX0ZwkSvRdErQ3XDJMlQ3LVF7pDmriGzQ-mjCRJ8c26t0u3-VOX1fahY';
+        $imgElden = 'images/products/elden-ring.svg';
+        $imgCyberpunk = 'images/products/cyberpunk-2077.svg';
+        $imgDualSense = 'images/products/dualsense-midnight.svg';
+        $imgSteam = 'images/products/steam-wallet.svg';
+        $imgWukong = 'images/products/black-myth-wukong.svg';
+        $imgFc26 = 'images/products/fc-26.svg';
+        $imgZelda = 'images/products/zelda-totk.svg';
+        $imgHeadset = 'images/products/headset-pro.svg';
+        $imgSwitch = 'images/products/switch-oled.svg';
+        $imgPsn = 'images/products/psn-gift-card.svg';
 
         $productsData = [
             [
@@ -281,7 +284,7 @@ class DatabaseSeeder extends Seeder
                 'discount_price' => 495000,
                 'weight_gram' => 0,
                 'is_featured' => false,
-                'images' => [$imgSteam],
+                'images' => [$imgPsn],
                 'variants' => [
                     ['name' => 'IDR 500.000', 'sku' => 'PSN-IDR-500', 'price' => 495000, 'stock' => 50],
                 ],

@@ -32,8 +32,18 @@ class ProductImage extends Model
 
     public function getUrlAttribute(): string
     {
-        return str_starts_with($this->image_path, 'http')
-            ? $this->image_path
-            : asset('storage/'.$this->image_path);
+        if (! $this->image_path || str_contains($this->image_path, 'lh3.googleusercontent.com/aida/')) {
+            return asset('images/products/default.svg');
+        }
+
+        if (str_starts_with($this->image_path, 'http')) {
+            return $this->image_path;
+        }
+
+        if (str_starts_with($this->image_path, 'images/')) {
+            return asset($this->image_path);
+        }
+
+        return asset('storage/'.$this->image_path);
     }
 }

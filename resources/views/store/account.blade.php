@@ -67,13 +67,13 @@
                     <summary class="cursor-pointer font-label text-label-md text-primary">+ Tambah Alamat Baru</summary>
                     <form action="{{ route('account.addresses.store') }}" method="POST" class="flex flex-col gap-2 pt-3">
                         @csrf
-                        <input name="penerima" placeholder="Nama Penerima" required class="rounded border-outline-variant bg-surface text-body-sm">
-                        <input name="phone" placeholder="No. HP" required class="rounded border-outline-variant bg-surface text-body-sm">
-                        <input name="provinsi" placeholder="Provinsi" required class="rounded border-outline-variant bg-surface text-body-sm">
-                        <input name="kota" placeholder="Kota / Kabupaten" required class="rounded border-outline-variant bg-surface text-body-sm">
-                        <input name="kecamatan" placeholder="Kecamatan" required class="rounded border-outline-variant bg-surface text-body-sm">
-                        <input name="kode_pos" placeholder="Kode Pos" required class="rounded border-outline-variant bg-surface text-body-sm">
-                        <textarea name="alamat_lengkap" rows="2" placeholder="Alamat Lengkap" required class="rounded border-outline-variant bg-surface text-body-sm"></textarea>
+                        <input name="penerima" placeholder="Nama Penerima" required class="rounded border-outline-variant bg-surface text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+                        <input name="phone" placeholder="No. HP" required class="rounded border-outline-variant bg-surface text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+                        <input name="provinsi" placeholder="Provinsi" required class="rounded border-outline-variant bg-surface text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+                        <input name="kota" placeholder="Kota / Kabupaten" required class="rounded border-outline-variant bg-surface text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+                        <input name="kecamatan" placeholder="Kecamatan" required class="rounded border-outline-variant bg-surface text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+                        <input name="kode_pos" placeholder="Kode Pos" required class="rounded border-outline-variant bg-surface text-body-sm text-on-surface focus:border-primary focus:ring-primary">
+                        <textarea name="alamat_lengkap" rows="2" placeholder="Alamat Lengkap" required class="rounded border-outline-variant bg-surface text-body-sm text-on-surface focus:border-primary focus:ring-primary"></textarea>
                         <button type="submit" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md">Simpan Alamat</button>
                     </form>
                 </details>

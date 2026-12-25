@@ -86,6 +86,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
     <style>
+        html.dark {
+            color-scheme: dark;
+        }
+        html, body {
+            background-color: #0B0F19;
+            color: #F1F5F9;
+        }
+        input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+        select,
+        textarea {
+            color: #F1F5F9;
+        }
         .material-symbols-outlined {
             display: inline-block;
             width: 1em;
@@ -133,8 +145,9 @@
                                 Admin
                             </a>
                         @endif
-                        <a href="{{ route('account.index') }}" aria-label="Akun saya" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-surface-container transition-colors">
-                            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">person</span>
+                        <a href="{{ route('account.index') }}" aria-label="Akun saya" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-on-surface hover:bg-surface-container transition-colors font-label text-label-sm">
+                            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+                            <span class="hidden sm:inline max-w-[110px] truncate">{{ auth()->user()->name }}</span>
                         </a>
                     @else
                         <a href="{{ route('login') }}" aria-label="Masuk atau daftar" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-on-surface hover:bg-surface-container transition-colors font-label text-label-sm">

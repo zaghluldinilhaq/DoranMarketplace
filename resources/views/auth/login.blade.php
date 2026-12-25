@@ -3,7 +3,7 @@
 @section('title', 'Masuk — DoranMarketplace')
 
 @section('content')
-<div class="max-w-md w-full mx-auto px-page-margin py-gutter-xl">
+<div class="max-w-md w-full mx-auto my-auto px-page-margin py-gutter-xl">
     <div class="p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-md">
         <h1 class="font-headline text-headline-md text-on-surface">Masuk ke DoranMarketplace</h1>
         <p class="font-body text-body-sm text-on-surface-variant">Kelola pesanan, alamat pengiriman, dan wishlist Anda.</p>

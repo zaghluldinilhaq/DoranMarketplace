@@ -84,14 +84,10 @@ class Product extends Model
     {
         $primary = $this->images->firstWhere('is_primary', true) ?? $this->images->first();
         if (! $primary) {
-            return 'https://placehold.co/600x600/131926/818CF8?text=DoranMarketplace';
+            return asset('images/products/default.svg');
         }
 
-        if (str_starts_with($primary->image_path, 'http')) {
-            return $primary->image_path;
-        }
-
-        return asset('storage/'.$primary->image_path);
+        return $primary->url;
     }
 
     public function getTotalStockAttribute(): int
