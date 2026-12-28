@@ -48,6 +48,23 @@
         <textarea name="description" rows="4" class="w-full rounded border-outline-variant bg-surface text-sm">{{ old('description', $product->description) }}</textarea>
     </div>
 
+    @if($product->exists && $product->images->isNotEmpty())
+        <div class="border-t border-outline-variant pt-4 flex flex-col gap-2">
+            <label class="block text-xs text-on-surface-variant">Foto Saat Ini (centang untuk menghapus)</label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                @foreach($product->images as $img)
+                    <label class="p-2 rounded bg-surface border border-outline-variant flex flex-col gap-2 cursor-pointer">
+                        <img src="{{ $img->url }}" alt="" class="w-full h-24 object-cover rounded">
+                        <span class="flex items-center gap-1.5 text-xs text-error">
+                            <input type="checkbox" name="delete_images[]" value="{{ $img->id }}" class="rounded border-outline bg-surface text-error">
+                            <span>Hapus foto</span>
+                        </span>
+                    </label>
+                @endforeach
+            </div>
+        </div>
+    @endif
+
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-outline-variant pt-4">
         <div>
             <label class="block text-xs text-on-surface-variant mb-1">Upload Foto Produk (bisa banyak)</label>
@@ -72,12 +89,13 @@
                     : [['id' => '', 'name' => 'Standard', 'sku' => 'SKU-'.rand(1000,9999), 'price' => 0, 'stock' => 10]]);
             @endphp
             @foreach($variants as $i => $v)
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 p-2 rounded bg-surface border border-outline-variant">
+                <div class="variant-row grid grid-cols-2 sm:grid-cols-5 gap-2 p-2 rounded bg-surface border border-outline-variant items-center">
                     <input type="hidden" name="variants[{{ $i }}][id]" value="{{ $v['id'] ?? '' }}">
                     <input type="text" name="variants[{{ $i }}][name]" value="{{ $v['name'] ?? '' }}" placeholder="Nama Varian" required class="rounded border-outline-variant bg-surface-container-low text-sm">
                     <input type="text" name="variants[{{ $i }}][sku]" value="{{ $v['sku'] ?? '' }}" placeholder="SKU" required class="rounded border-outline-variant bg-surface-container-low text-sm">
                     <input type="number" name="variants[{{ $i }}][price]" value="{{ $v['price'] ?? 0 }}" placeholder="Harga" required class="rounded border-outline-variant bg-surface-container-low text-sm">
                     <input type="number" name="variants[{{ $i }}][stock]" value="{{ $v['stock'] ?? 0 }}" placeholder="Stok" required class="rounded border-outline-variant bg-surface-container-low text-sm">
+                    <button type="button" class="remove-variant-btn px-2 py-2 rounded border border-error/50 text-error text-xs hover:bg-error-container">Hapus</button>
                 </div>
             @endforeach
         </div>
@@ -89,15 +107,27 @@
 <script>
     (function () {
         let idx = {{ count($variants) }};
+        const wrap = document.getElementById('variants-wrapper');
+
+        wrap.addEventListener('click', (e) => {
+            const btn = e.target.closest('.remove-variant-btn');
+            if (!btn) return;
+            if (wrap.querySelectorAll('.variant-row').length <= 1) {
+                alert('Minimal harus ada 1 varian produk.');
+                return;
+            }
+            btn.closest('.variant-row').remove();
+        });
+
         document.getElementById('add-variant-btn').addEventListener('click', () => {
-            const wrap = document.getElementById('variants-wrapper');
             const row = document.createElement('div');
-            row.className = 'grid grid-cols-2 sm:grid-cols-4 gap-2 p-2 rounded bg-surface border border-outline-variant';
+            row.className = 'variant-row grid grid-cols-2 sm:grid-cols-5 gap-2 p-2 rounded bg-surface border border-outline-variant items-center';
             row.innerHTML = `
                 <input type="text" name="variants[${idx}][name]" placeholder="Nama Varian" required class="rounded border-outline-variant bg-surface-container-low text-sm">
                 <input type="text" name="variants[${idx}][sku]" placeholder="SKU" required class="rounded border-outline-variant bg-surface-container-low text-sm">
                 <input type="number" name="variants[${idx}][price]" placeholder="Harga" required class="rounded border-outline-variant bg-surface-container-low text-sm">
                 <input type="number" name="variants[${idx}][stock]" placeholder="Stok" required class="rounded border-outline-variant bg-surface-container-low text-sm">
+                <button type="button" class="remove-variant-btn px-2 py-2 rounded border border-error/50 text-error text-xs hover:bg-error-container">Hapus</button>
             `;
             wrap.appendChild(row);
             idx++;

@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\Product;
 use App\Models\ProductImage;
 use App\Models\ProductVariant;
+use App\Support\ImageStorage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -54,7 +55,7 @@ class ProductController extends Controller
                 'slug' => $slug,
                 'description' => $validated['description'] ?? null,
                 'price' => $validated['price'],
-                'discount_price' => $validated['discount_price'] ?: null,
+                'discount_price' => ($validated['discount_price'] ?? null) ?: null,
                 'weight_gram' => $validated['weight_gram'],
                 'is_active' => $request->boolean('is_active'),
                 'is_featured' => $request->boolean('is_featured'),
@@ -85,7 +86,7 @@ class ProductController extends Controller
                 'name' => $validated['name'],
                 'description' => $validated['description'] ?? null,
                 'price' => $validated['price'],
-                'discount_price' => $validated['discount_price'] ?: null,
+                'discount_price' => ($validated['discount_price'] ?? null) ?: null,
                 'weight_gram' => $validated['weight_gram'],
                 'is_active' => $request->boolean('is_active'),
                 'is_featured' => $request->boolean('is_featured'),
@@ -100,6 +101,10 @@ class ProductController extends Controller
 
     public function destroy(Product $product): RedirectResponse
     {
+        foreach ($product->images as $img) {
+            $this->deleteStoredImageFile($img->image_path);
+        }
+
         $product->delete();
 
         return redirect()->route('admin.products.index')->with('success', 'Produk berhasil dihapus.');
@@ -116,6 +121,8 @@ class ProductController extends Controller
             'weight_gram' => ['required', 'integer', 'min:0'],
             'image_urls' => ['nullable', 'string'],
             'images.*' => ['nullable', 'image', 'max:3072'],
+            'delete_images' => ['nullable', 'array'],
+            'delete_images.*' => ['integer'],
             'variants' => ['required', 'array', 'min:1'],
             'variants.*.id' => ['nullable', 'integer'],
             'variants.*.name' => ['required', 'string', 'max:100'],
@@ -127,12 +134,26 @@ class ProductController extends Controller
 
     private function syncImages(Request $request, Product $product): void
     {
+        $deleteIds = $request->input('delete_images', []);
+        if (is_array($deleteIds) && ! empty($deleteIds)) {
+            $toDelete = $product->images()->whereIn('id', $deleteIds)->get();
+            foreach ($toDelete as $img) {
+                $this->deleteStoredImageFile($img->image_path);
+                $img->delete();
+            }
+        }
+
         $sort = $product->images()->max('sort_order') ?? 0;
         $hasPrimary = $product->images()->where('is_primary', true)->exists();
 
+        if (! $hasPrimary && ($firstRemaining = $product->images()->orderBy('sort_order')->first())) {
+            $firstRemaining->update(['is_primary' => true]);
+            $hasPrimary = true;
+        }
+
         if ($request->hasFile('images')) {
             foreach ($request->file('images') as $file) {
-                $path = $file->store('products', 'public');
+                $path = ImageStorage::storeUploaded($file, 'products');
                 $sort++;
                 ProductImage::create([
                     'product_id' => $product->id,
@@ -192,5 +213,10 @@ class ProductController extends Controller
         }
 
         $product->variants()->whereNotIn('id', $keepIds)->delete();
+    }
+
+    private function deleteStoredImageFile(?string $path): void
+    {
+        ImageStorage::deleteIfLocal($path);
     }
 }

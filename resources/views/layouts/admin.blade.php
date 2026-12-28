@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="icon" type="image/png" href="{{ asset('DoranMarketplace%20logo.png') }}">
     <title>@yield('title', 'Admin Panel') — DoranMarketplace</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script>
@@ -103,11 +104,11 @@
 <div class="min-h-screen flex flex-col md:flex-row">
     <!-- Sidebar Menu (Sesuai Wireframe Modul Bagian 5.4) -->
     <aside class="w-full md:w-64 bg-surface-container-low border-b md:border-b-0 md:border-r border-outline-variant shrink-0 flex flex-col">
-        <div class="p-4 border-b border-outline-variant flex items-center justify-between">
-            <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2">
-                <span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center font-display font-bold">D</span>
-                <div>
-                    <span class="font-display font-bold text-lg text-on-surface block leading-none">DoranMarketplace</span>
+        <div class="p-4 border-b border-outline-variant flex items-center justify-between gap-2">
+            <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 min-w-0">
+                <img src="{{ asset('DoranMarketplace%20logo.png') }}" alt="DoranMarketplace" class="w-10 h-10 rounded-lg object-cover border border-outline-variant/60 shrink-0">
+                <div class="min-w-0">
+                    <span class="font-display font-bold text-base text-on-surface block leading-tight truncate">DoranMarketplace</span>
                     <span class="text-xs text-accent">Admin Panel</span>
                 </div>
             </a>

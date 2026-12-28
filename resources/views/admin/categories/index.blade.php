@@ -37,10 +37,29 @@
                         <td class="p-3 text-on-surface-variant">{{ $cat->parent?->name ?? '-' }}</td>
                         <td class="p-3 tabular-nums">{{ $cat->products_count }}</td>
                         <td class="p-3">
-                            <form action="{{ route('admin.categories.destroy', $cat) }}" method="POST" onsubmit="return confirm('Hapus kategori?');">
-                                @csrf @method('DELETE')
-                                <button type="submit" class="text-error hover:underline">Hapus</button>
-                            </form>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <details class="relative">
+                                    <summary class="cursor-pointer text-primary hover:underline list-none">Edit</summary>
+                                    <form action="{{ route('admin.categories.update', $cat) }}" method="POST" class="mt-2 p-3 rounded bg-surface border border-outline-variant flex flex-col gap-2 min-w-[220px]">
+                                        @csrf @method('PUT')
+                                        <input type="text" name="name" value="{{ $cat->name }}" required placeholder="Nama Kategori" class="rounded border-outline-variant bg-surface-container-low text-xs">
+                                        <select name="parent_id" class="rounded border-outline-variant bg-surface-container-low text-xs">
+                                            <option value="">-- Kategori Utama --</option>
+                                            @foreach($parentCategories as $pc)
+                                                @if($pc->id !== $cat->id)
+                                                    <option value="{{ $pc->id }}" @selected($cat->parent_id === $pc->id)>{{ $pc->name }}</option>
+                                                @endif
+                                            @endforeach
+                                        </select>
+                                        <input type="text" name="icon" value="{{ $cat->icon }}" placeholder="Ikon Material" class="rounded border-outline-variant bg-surface-container-low text-xs">
+                                        <button type="submit" class="px-3 py-1.5 rounded bg-primary text-on-primary text-xs font-semibold">Simpan</button>
+                                    </form>
+                                </details>
+                                <form action="{{ route('admin.categories.destroy', $cat) }}" method="POST" onsubmit="return confirm('Hapus kategori?');">
+                                    @csrf @method('DELETE')
+                                    <button type="submit" class="text-error hover:underline">Hapus</button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 @endforeach

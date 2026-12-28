@@ -43,10 +43,29 @@
                         <td class="p-3 tabular-nums">{{ $v->quota }}</td>
                         <td class="p-3 text-xs text-on-surface-variant">{{ $v->end_at?->format('d/m/Y') ?? 'Tanpa batas' }}</td>
                         <td class="p-3">
-                            <form action="{{ route('admin.vouchers.destroy', $v) }}" method="POST">
-                                @csrf @method('DELETE')
-                                <button type="submit" class="text-error hover:underline">Hapus</button>
-                            </form>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <details>
+                                    <summary class="cursor-pointer text-primary hover:underline list-none">Edit</summary>
+                                    <form action="{{ route('admin.vouchers.update', $v) }}" method="POST" class="mt-2 p-3 rounded bg-surface border border-outline-variant flex flex-col gap-2 min-w-[220px]">
+                                        @csrf @method('PUT')
+                                        <input type="text" name="code" value="{{ $v->code }}" required class="rounded border-outline-variant bg-surface-container-low text-xs uppercase">
+                                        <select name="type" class="rounded border-outline-variant bg-surface-container-low text-xs">
+                                            <option value="persen" @selected($v->type === 'persen')>Persentase (%)</option>
+                                            <option value="nominal" @selected($v->type === 'nominal')>Nominal (Rp)</option>
+                                        </select>
+                                        <input type="number" name="value" value="{{ $v->value }}" required class="rounded border-outline-variant bg-surface-container-low text-xs">
+                                        <input type="number" name="min_purchase" value="{{ $v->min_purchase }}" required class="rounded border-outline-variant bg-surface-container-low text-xs">
+                                        <input type="number" name="quota" value="{{ $v->quota }}" required class="rounded border-outline-variant bg-surface-container-low text-xs">
+                                        <input type="datetime-local" name="start_at" value="{{ $v->start_at?->format('Y-m-d\TH:i') }}" class="rounded border-outline-variant bg-surface-container-low text-xs">
+                                        <input type="datetime-local" name="end_at" value="{{ $v->end_at?->format('Y-m-d\TH:i') }}" class="rounded border-outline-variant bg-surface-container-low text-xs">
+                                        <button type="submit" class="px-3 py-1.5 rounded bg-primary text-on-primary text-xs font-semibold">Simpan</button>
+                                    </form>
+                                </details>
+                                <form action="{{ route('admin.vouchers.destroy', $v) }}" method="POST" onsubmit="return confirm('Hapus voucher ini?');">
+                                    @csrf @method('DELETE')
+                                    <button type="submit" class="text-error hover:underline">Hapus</button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 @endforeach

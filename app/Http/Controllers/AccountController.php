@@ -10,6 +10,7 @@ use App\Models\Review;
 use App\Models\Wishlist;
 use App\Services\NotificationService;
 use App\Services\OrderService;
+use App\Support\ImageStorage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -168,7 +169,7 @@ class AccountController extends Controller
         }
 
         $photoPath = $request->hasFile('photo')
-            ? $request->file('photo')->store('reviews', 'public')
+            ? ImageStorage::storeUploaded($request->file('photo'), 'reviews')
             : null;
 
         Review::updateOrCreate(
@@ -200,7 +201,7 @@ class AccountController extends Controller
         ]);
 
         $evidencePath = $request->hasFile('evidence_image')
-            ? $request->file('evidence_image')->store('returns', 'public')
+            ? ImageStorage::storeUploaded($request->file('evidence_image'), 'returns')
             : null;
 
         ReturnRequest::updateOrCreate(

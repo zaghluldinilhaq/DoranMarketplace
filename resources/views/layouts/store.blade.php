@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="icon" type="image/png" href="{{ asset('DoranMarketplace%20logo.png') }}">
     <title>@yield('title', ($storeSettings['store_name'] ?? 'DoranMarketplace').' — Toko Game Digital & Konsol Modern')</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script>
@@ -122,7 +123,7 @@
         <div class="max-w-7xl mx-auto px-page-margin lg:px-gutter-lg pt-3 pb-2 flex flex-col gap-gutter-sm">
             <div class="flex items-center justify-between gap-gutter-md">
                 <a href="{{ route('home') }}" class="flex items-center gap-gutter-sm shrink-0">
-                    <span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center font-display font-bold text-title-md">D</span>
+                    <img src="{{ asset('DoranMarketplace%20logo.png') }}" alt="{{ $storeSettings['store_name'] ?? 'DoranMarketplace' }}" class="w-10 h-10 rounded-lg object-cover border border-outline-variant/60 shrink-0">
                     <span class="font-display text-title-lg text-on-surface tracking-tight">{{ $storeSettings['store_name'] ?? 'DoranMarketplace' }}</span>
                 </a>
 
@@ -235,7 +236,7 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
                 <div class="flex flex-col gap-gutter-sm">
                     <div class="flex items-center gap-gutter-sm">
-                        <span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center font-display font-bold text-title-md">D</span>
+                        <img src="{{ asset('DoranMarketplace%20logo.png') }}" alt="{{ $storeSettings['store_name'] ?? 'DoranMarketplace' }}" class="w-12 h-12 rounded-lg object-cover border border-outline-variant/60 shrink-0">
                         <span class="font-display text-title-lg text-on-surface">{{ $storeSettings['store_name'] ?? 'DoranMarketplace' }}</span>
                     </div>
                     <p class="font-body text-body-md text-on-surface-variant max-w-prose">

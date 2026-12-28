@@ -91,10 +91,12 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     Route::get('/voucher', [AdminVoucherController::class, 'index'])->name('vouchers.index');
     Route::post('/voucher', [AdminVoucherController::class, 'store'])->name('vouchers.store');
+    Route::put('/voucher/{voucher}', [AdminVoucherController::class, 'update'])->name('vouchers.update');
     Route::delete('/voucher/{voucher}', [AdminVoucherController::class, 'destroy'])->name('vouchers.destroy');
 
     Route::get('/banner', [AdminBannerController::class, 'index'])->name('banners.index');
     Route::post('/banner', [AdminBannerController::class, 'store'])->name('banners.store');
+    Route::put('/banner/{banner}', [AdminBannerController::class, 'update'])->name('banners.update');
     Route::patch('/banner/{banner}/toggle', [AdminBannerController::class, 'toggle'])->name('banners.toggle');
     Route::delete('/banner/{banner}', [AdminBannerController::class, 'destroy'])->name('banners.destroy');
 
