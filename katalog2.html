@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog Game - NusaPlay</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-body: #0B0F19;
+      --bg-surface: #131926;
+      --bg-card-img: #222B3E;
+      --bg-input: #151C2C;
+      --border-color: #283349;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent-purple: #6366F1;
+      --accent-purple-hover: #4F46E5;
+      --accent-orange: #F97316;
+      --star-yellow: #FBBF24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ================= STICKY HEADER ================= */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      width: 100%;
+      background: rgba(11, 15, 25, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(135deg, #6366F1, #8B5CF6);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 580px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 9px 40px 9px 18px;
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent-purple);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-secondary);
+      pointer-events: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      position: relative;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-surface);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: var(--accent-purple);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill {
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .pill:hover {
+      color: var(--text-primary);
+      background: var(--bg-surface);
+    }
+
+    .pill.active {
+      background: var(--accent-purple);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .pill.promo {
+      color: var(--accent-orange);
+    }
+
+    /* ================= MAIN CATALOG PAGE ================= */
+    .main-content {
+      flex: 1;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 24px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Breadcrumb & Page Title */
+    .page-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a:hover {
+      color: var(--text-primary);
+    }
+
+    .breadcrumb span.current {
+      color: var(--text-secondary);
+    }
+
+    .page-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* Catalog Two-Column Layout */
+    .catalog-layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* ================= SIDEBAR FILTER ================= */
+    .filter-sidebar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .filter-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .filter-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .btn-reset {
+      background: transparent;
+      border: none;
+      color: #818CF8;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-reset:hover {
+      text-decoration: underline;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .filter-group:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .filter-group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Filter List (Kategori & Rating) */
+    .filter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .filter-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .filter-option-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .radio-circle {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .filter-option.active {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .filter-option.active .radio-circle {
+      background: var(--accent-purple);
+      border-color: var(--accent-purple);
+    }
+
+    .filter-count {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Rentang Harga */
+    .price-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .price-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .price-field label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .price-field input {
+      width: 100%;
+      background: var(--bg-body);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 7px 10px;
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .price-field input:focus {
+      border-color: var(--accent-purple);
+    }
+
+    .btn-apply-price {
+      width: 100%;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      color: #A5B4FC;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+
+    .btn-apply-price:hover {
+      background: var(--accent-purple);
+      color: #fff;
+    }
+
+    /* Rating Stars */
+    .rating-stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      color: var(--star-yellow);
+      font-size: 0.82rem;
+    }
+
+    /* Format & Edisi Chips */
+    .format-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      background: var(--bg-body);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .chip:hover {
+      border-color: #475569;
+      color: var(--text-primary);
+    }
+
+    .chip.active {
+      background: var(--accent-purple);
+      border-color: var(--accent-purple);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* ================= CATALOG MAIN AREA ================= */
+    .catalog-content {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .catalog-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .result-count {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .result-count strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .sort-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .sort-select {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 7px 14px;
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-family: inherit;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* Product Grid (3 Kolom di Desktop, 2 Kolom di Mobile) */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .product-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .product-card:hover {
+      border-color: #3B4B6B;
+      transform: translateY(-3px);
+    }
+
+    .product-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3.5;
+      background: var(--bg-card-img);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .product-info {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .product-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .product-rating {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .star {
+      color: var(--star-yellow);
+    }
+
+    .product-price-row {
+      margin-top: 4px;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .price-current {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .price-old {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    /* Pagination */
+    .pagination {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .page-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .page-btn:hover {
+      border-color: #475569;
+      color: var(--text-primary);
+    }
+
+    .page-btn.active {
+      background: var(--accent-purple);
+      border-color: var(--accent-purple);
+      color: #fff;
+    }
+
+    /* ================= FOOTER ================= */
+    .footer {
+      width: 100%;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      padding: 36px 0 24px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .footer-brand p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 12px;
+      max-width: 340px;
+      line-height: 1.6;
+    }
+
+    .footer-address {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .contact-wa {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .social-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .payment-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pay-badge {
+      background: #1B2335;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 5px 11px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+
+    /* ================= FUNCTIONAL FILTER ADDITIONS ================= */
+    .genre-checkbox {
+      accent-color: var(--accent-purple);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .filter-option input[type="checkbox"] {
+      accent-color: var(--accent-purple);
+      cursor: pointer;
+    }
+
+    .empty-results {
+      display: none;
+      grid-column: 1 / -1;
+      padding: 38px 20px;
+      text-align: center;
+      color: var(--text-secondary);
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-color);
+      border-radius: 12px;
+    }
+
+    .empty-results strong {
+      display: block;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    /* ================= RESPONSIVE MOBILE (390px) ================= */
+    @media (max-width: 960px) {
+      .catalog-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .header-top {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .brand {
+        order: 1;
+      }
+
+      .header-actions {
+        order: 2;
+      }
+
+      .search-box {
+        order: 3;
+        flex: 1 1 100%;
+        max-width: 100%;
+      }
+
+      .main-content {
+        padding: 18px 16px 48px;
+        gap: 20px;
+      }
+
+      .page-title {
+        font-size: 1.45rem;
+      }
+
+      /* Toolbar Mobile bertumpuk vertikal sesuai wireframe 390px */
+      .catalog-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .product-grid {
+        gap: 12px;
+      }
+
+      .product-info {
+        padding: 10px 12px 12px;
+      }
+
+      .product-title {
+        font-size: 0.84rem;
+      }
+
+      .price-current {
+        font-size: 0.9rem;
+      }
+    }
+
+
+    /* ================= FILTER ACCORDION ================= */
+    .filter-group-header {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .filter-group-header svg {
+      transition: transform 0.2s ease;
+    }
+
+    .filter-group.collapsed .filter-group-header svg {
+      transform: rotate(180deg);
+    }
+
+    .filter-group.collapsed > :not(.filter-group-header) {
+      display: none;
+    }
+
+    .filter-group-header:focus-visible {
+      outline: 2px solid var(--accent-purple);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- STICKY HEADER -->
+  <header class="sticky-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <a href="index.html" class="brand">
+          <div class="brand-icon">N</div>
+          <span>NusaPlay</span>
+        </a>
+
+        <div class="search-box">
+          <input type="text" id="catalogSearch" placeholder="Cari game, voucher, atau gear..." />
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-btn" aria-label="Akun">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </button>
+
+          <button class="icon-btn" aria-label="Keranjang">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span class="cart-badge">3</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-pills">
+        <a href="#" class="pill active">PS5</a>
+        <a href="#" class="pill">PC Games</a>
+        <a href="#" class="pill">Nintendo</a>
+        <a href="#" class="pill">Top-Up</a>
+        <a href="#" class="pill promo">Promo</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- Breadcrumb & Title -->
+    <div class="page-header">
+      <nav class="breadcrumb">
+        <a href="index.html">Beranda</a>
+        <span>›</span>
+        <span class="current">Katalog Game</span>
+      </nav>
+      <h1 class="page-title">Semua Game & Gear</h1>
+    </div>
+
+    <!-- Layout Sidebar + Produk -->
+    <div class="catalog-layout">
+
+      <!-- SIDEBAR FILTER -->
+      <aside class="filter-sidebar">
+        <div class="filter-top">
+          <div class="filter-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="21" x2="4" y2="14"></line>
+              <line x1="4" y1="10" x2="4" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12" y2="3"></line>
+              <line x1="20" y1="21" x2="20" y2="16"></line>
+              <line x1="20" y1="12" x2="20" y2="3"></line>
+              <line x1="1" y1="14" x2="7" y2="14"></line>
+              <line x1="9" y1="8" x2="15" y2="8"></line>
+              <line x1="17" y1="16" x2="23" y2="16"></line>
+            </svg>
+            <span>FILTER</span>
+          </div>
+          <button type="button" class="btn-reset">Reset</button>
+        </div>
+
+        <!-- Kategori -->
+        <div class="filter-group">
+          <div class="filter-group-header">
+            <span>Kategori</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2">
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+          </div>
+          <div class="filter-list" id="categoryFilters">
+            <label class="filter-option active" data-category="all">
+              <span class="filter-option-left">
+                <span class="radio-circle"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                <span>Semua Produk</span>
+              </span>
+              <span class="filter-count">9</span>
+            </label>
+            <label class="filter-option" data-category="ps5">
+              <span class="filter-option-left"><span class="radio-circle"></span><span>PS5 Games</span></span>
+              <span class="filter-count">2</span>
+            </label>
+            <label class="filter-option" data-category="pc">
+              <span class="filter-option-left"><span class="radio-circle"></span><span>PC Steam</span></span>
+              <span class="filter-count">2</span>
+            </label>
+            <label class="filter-option" data-category="nintendo">
+              <span class="filter-option-left"><span class="radio-circle"></span><span>Nintendo Switch</span></span>
+              <span class="filter-count">2</span>
+            </label>
+            <label class="filter-option" data-category="gear">
+              <span class="filter-option-left"><span class="radio-circle"></span><span>Gaming Gear</span></span>
+              <span class="filter-count">2</span>
+            </label>
+            <label class="filter-option" data-category="topup">
+              <span class="filter-option-left"><span class="radio-circle"></span><span>Top-Up & Voucher</span></span>
+              <span class="filter-count">1</span>
+            </label>
+          </div>
+        </div>
+
+
+        <!-- Genre Game -->
+        <div class="filter-group">
+          <div class="filter-group-header">
+            <span>Genre Game</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg>
+          </div>
+          <div class="filter-list" id="genreFilters">
+            <label class="filter-option"><span class="filter-option-left"><input class="genre-checkbox" type="checkbox" value="action"><span>Action</span></span></label>
+            <label class="filter-option"><span class="filter-option-left"><input class="genre-checkbox" type="checkbox" value="adventure"><span>Adventure</span></span></label>
+            <label class="filter-option"><span class="filter-option-left"><input class="genre-checkbox" type="checkbox" value="rpg"><span>RPG</span></span></label>
+            <label class="filter-option"><span class="filter-option-left"><input class="genre-checkbox" type="checkbox" value="strategy"><span>Strategy</span></span></label>
+            <label class="filter-option"><span class="filter-option-left"><input class="genre-checkbox" type="checkbox" value="simulation"><span>Simulation</span></span></label>
+            <label class="filter-option"><span class="filter-option-left"><input class="genre-checkbox" type="checkbox" value="sports"><span>Sports</span></span></label>
+            <label class="filter-option"><span class="filter-option-left"><input class="genre-checkbox" type="checkbox" value="racing"><span>Racing</span></span></label>
+            <label class="filter-option"><span class="filter-option-left"><input class="genre-checkbox" type="checkbox" value="shooter"><span>Shooter</span></span></label>
+            <label class="filter-option"><span class="filter-option-left"><input class="genre-checkbox" type="checkbox" value="puzzle"><span>Puzzle</span></span></label>
+            <label class="filter-option"><span class="filter-option-left"><input class="genre-checkbox" type="checkbox" value="platformer"><span>Platformer</span></span></label>
+            <label class="filter-option"><span class="filter-option-left"><input class="genre-checkbox" type="checkbox" value="horror"><span>Horror</span></span></label>
+            <label class="filter-option"><span class="filter-option-left"><input class="genre-checkbox" type="checkbox" value="fighting"><span>Fighting</span></span></label>
+            <label class="filter-option"><span class="filter-option-left"><input class="genre-checkbox" type="checkbox" value="survival"><span>Survival</span></span></label>
+            <label class="filter-option"><span class="filter-option-left"><input class="genre-checkbox" type="checkbox" value="stealth"><span>Stealth</span></span></label>
+            <label class="filter-option"><span class="filter-option-left"><input class="genre-checkbox" type="checkbox" value="mmo"><span>MMO / MMORPG</span></span></label>
+            <label class="filter-option"><span class="filter-option-left"><input class="genre-checkbox" type="checkbox" value="moba"><span>MOBA</span></span></label>
+            <label class="filter-option"><span class="filter-option-left"><input class="genre-checkbox" type="checkbox" value="roguelike"><span>Roguelike / Roguelite</span></span></label>
+            <label class="filter-option"><span class="filter-option-left"><input class="genre-checkbox" type="checkbox" value="rhythm"><span>Rhythm</span></span></label>
+            <label class="filter-option"><span class="filter-option-left"><input class="genre-checkbox" type="checkbox" value="casual"><span>Casual</span></span></label>
+            <label class="filter-option"><span class="filter-option-left"><input class="genre-checkbox" type="checkbox" value="sandbox"><span>Sandbox</span></span></label>
+            <label class="filter-option"><span class="filter-option-left"><input class="genre-checkbox" type="checkbox" value="open-world"><span>Open World</span></span></label>
+            <label class="filter-option"><span class="filter-option-left"><input class="genre-checkbox" type="checkbox" value="visual-novel"><span>Visual Novel</span></span></label>
+            <label class="filter-option"><span class="filter-option-left"><input class="genre-checkbox" type="checkbox" value="card-board"><span>Card & Board Game</span></span></label>
+            <label class="filter-option"><span class="filter-option-left"><input class="genre-checkbox" type="checkbox" value="tower-defense"><span>Tower Defense</span></span></label>
+            <label class="filter-option"><span class="filter-option-left"><input class="genre-checkbox" type="checkbox" value="soulslike"><span>Soulslike</span></span></label>
+          </div>
+        </div>
+
+        <!-- Rentang Harga -->
+        <div class="filter-group">
+          <div class="filter-group-header">
+            <span>Rentang Harga</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2">
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+          </div>
+          <div class="price-inputs">
+            <div class="price-field">
+              <label>Min (Rp)</label>
+              <input type="number" id="minPrice" min="0" placeholder="0" />
+            </div>
+            <div class="price-field">
+              <label>Max (Rp)</label>
+              <input type="number" id="maxPrice" min="0" placeholder="Tanpa batas" />
+            </div>
+          </div>
+          <button type="button" class="btn-apply-price">Terapkan Harga</button>
+        </div>
+
+        <!-- Rating -->
+        <div class="filter-group">
+          <div class="filter-group-header">
+            <span>Rating</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2">
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+          </div>
+          <div class="filter-list" id="ratingFilters">
+            <label class="filter-option active" data-rating="0">
+              <span class="filter-option-left"><span class="radio-circle"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Semua rating</span></span>
+            </label>
+            <label class="filter-option" data-rating="4">
+              <span class="filter-option-left"><span class="radio-circle"></span><span class="rating-stars">★★★★</span><span>4 ke atas</span></span>
+            </label>
+            <label class="filter-option" data-rating="3">
+              <span class="filter-option-left"><span class="radio-circle"></span><span class="rating-stars">★★★</span><span>3 ke atas</span></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Format & Edisi -->
+        <div class="filter-group">
+          <div class="filter-group-header">
+            <span>Format & Edisi</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2">
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+          </div>
+          <div class="format-chips">
+            <button type="button" class="chip" data-format="digital">Digital Key</button>
+            <button type="button" class="chip" data-format="physical">Fisik / Disc</button>
+            <button type="button" class="chip" data-format="deluxe">Deluxe</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CATALOG CONTENT -->
+      <section class="catalog-content">
+        <!-- Toolbar -->
+        <div class="catalog-toolbar">
+          <div class="result-count">Menampilkan <strong id="resultCount">9</strong> produk</div>
+          <div class="sort-control">
+            <span>Urutkan:</span>
+            <select class="sort-select" id="sortSelect">
+              <option value="terlaris">Terlaris</option>
+              <option value="terbaru">Terbaru</option>
+              <option value="termurah">Harga Terendah</option>
+              <option value="termahal">Harga Tertinggi</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Grid 9 Produk -->
+        <div class="product-grid">
+          <!-- 1 -->
+          <article class="product-card" data-category="ps5" data-genre="action rpg adventure open-world soulslike" data-platform="ps5" data-price="699000" data-rating="4.9" data-format="digital deluxe" data-sales="340" data-date="2026-06-01">
+            <div class="product-thumb"></div>
+            <div class="product-info">
+              <h3 class="product-title">Elden Ring: Erdtree (PS5)</h3>
+              <div class="product-rating"><span class="star">★</span> 4.9 <span>(340)</span></div>
+              <div class="product-price-row">
+                <span class="price-current">Rp 699.000</span>
+                <span class="price-old">Rp 849.000</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2 -->
+          <article class="product-card" data-category="pc" data-genre="action rpg adventure shooter open-world" data-platform="pc" data-price="429000" data-rating="4.8" data-format="digital deluxe" data-sales="215" data-date="2026-05-15">
+            <div class="product-thumb"></div>
+            <div class="product-info">
+              <h3 class="product-title">Cyberpunk 2077 Ultimate (PC)</h3>
+              <div class="product-rating"><span class="star">★</span> 4.8 <span>(215)</span></div>
+              <div class="product-price-row">
+                <span class="price-current">Rp 429.000</span>
+                <span class="price-old">Rp 649.000</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3 -->
+          <article class="product-card" data-category="nintendo" data-genre="action adventure rpg open-world" data-platform="nintendo" data-price="729000" data-rating="5.0" data-format="physical" data-sales="205" data-date="2026-04-20">
+            <div class="product-thumb"></div>
+            <div class="product-info">
+              <h3 class="product-title">Zelda: Tears of the Kingdom</h3>
+              <div class="product-rating"><span class="star">★</span> 5.0 <span>(205)</span></div>
+              <div class="product-price-row">
+                <span class="price-current">Rp 729.000</span>
+                <span class="price-old">Rp 849.000</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4 -->
+          <article class="product-card" data-category="gear" data-genre="gear" data-platform="ps5" data-price="1099000" data-rating="4.9" data-format="physical" data-sales="189" data-date="2026-03-10">
+            <div class="product-thumb"></div>
+            <div class="product-info">
+              <h3 class="product-title">DualSense Controller Midnight</h3>
+              <div class="product-rating"><span class="star">★</span> 4.9 <span>(189)</span></div>
+              <div class="product-price-row">
+                <span class="price-current">Rp 1.099.000</span>
+                <span class="price-old">Rp 1.299.000</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5 -->
+          <article class="product-card" data-category="pc" data-genre="action rpg adventure soulslike" data-platform="pc" data-price="649000" data-rating="4.9" data-format="digital" data-sales="142" data-date="2026-02-18">
+            <div class="product-thumb"></div>
+            <div class="product-info">
+              <h3 class="product-title">Black Myth: Wukong (PC)</h3>
+              <div class="product-rating"><span class="star">★</span> 4.9 <span>(142)</span></div>
+              <div class="product-price-row">
+                <span class="price-current">Rp 649.000</span>
+                <span class="price-old">Rp 799.000</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6 -->
+          <article class="product-card" data-category="ps5" data-genre="sports simulation" data-platform="ps5" data-price="799000" data-rating="4.8" data-format="digital" data-sales="98" data-date="2026-01-25">
+            <div class="product-thumb"></div>
+            <div class="product-info">
+              <h3 class="product-title">EA Sports FC 26 (PS5)</h3>
+              <div class="product-rating"><span class="star">★</span> 4.8 <span>(98)</span></div>
+              <div class="product-price-row">
+                <span class="price-current">Rp 799.000</span>
+                <span class="price-old">Rp 999.000</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7 -->
+          <article class="product-card" data-category="topup" data-genre="topup" data-platform="pc" data-price="245000" data-rating="5.0" data-format="digital" data-sales="512" data-date="2026-01-10">
+            <div class="product-thumb"></div>
+            <div class="product-info">
+              <h3 class="product-title">Steam Wallet Rp 250.000</h3>
+              <div class="product-rating"><span class="star">★</span> 5.0 <span>(512)</span></div>
+              <div class="product-price-row">
+                <span class="price-current">Rp 245.000</span>
+                <span class="price-old">Rp 265.000</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8 -->
+          <article class="product-card" data-category="nintendo" data-genre="gear" data-platform="nintendo" data-price="4399000" data-rating="4.9" data-format="physical" data-sales="128" data-date="2025-12-15">
+            <div class="product-thumb"></div>
+            <div class="product-info">
+              <h3 class="product-title">Nintendo Switch OLED White</h3>
+              <div class="product-rating"><span class="star">★</span> 4.9 <span>(128)</span></div>
+              <div class="product-price-row">
+                <span class="price-current">Rp 4.399.000</span>
+                <span class="price-old">Rp 4.699.000</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 9 -->
+          <article class="product-card" data-category="gear" data-genre="gear" data-platform="pc" data-price="899000" data-rating="4.8" data-format="physical" data-sales="64" data-date="2025-11-20">
+            <div class="product-thumb"></div>
+            <div class="product-info">
+              <h3 class="product-title">Headset Gaming Wireless Pro</h3>
+              <div class="product-rating"><span class="star">★</span> 4.8 <span>(64)</span></div>
+              <div class="product-price-row">
+                <span class="price-current">Rp 899.000</span>
+                <span class="price-old">Rp 1.150.000</span>
+              </div>
+            </div>
+          </article>
+          <div class="empty-results" id="emptyResults">
+            <strong>Tidak ada produk ditemukan</strong>
+            Coba ubah kata kunci atau kombinasi filter yang dipilih.
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <nav class="pagination" aria-label="Navigasi Halaman">
+          <button type="button" class="page-btn" aria-label="Sebelumnya">‹</button>
+          <button type="button" class="page-btn active">1</button>
+          <button type="button" class="page-btn">2</button>
+          <button type="button" class="page-btn">3</button>
+          <button type="button" class="page-btn">4</button>
+          <button type="button" class="page-btn" aria-label="Berikutnya">›</button>
+        </nav>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand">
+            <div class="brand-icon">N</div>
+            <span>NusaPlay</span>
+          </a>
+          <p>
+            Toko game digital, kaset konsol original, dan perlengkapan gaming terpercaya di Indonesia.
+          </p>
+          <div class="footer-address">Jl. Senopati No. 88, Jakarta Selatan</div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Hubungi Kami</h4>
+          <div class="contact-wa">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span>WhatsApp: +62 812-3456-7890</span>
+          </div>
+          <div class="social-links">
+            <a href="#">Instagram</a>
+            <a href="#">Discord</a>
+            <a href="#">YouTube</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Metode Pembayaran</h4>
+          <div class="payment-badges">
+            <span class="pay-badge">QRIS</span>
+            <span class="pay-badge">BCA</span>
+            <span class="pay-badge">Mandiri</span>
+            <span class="pay-badge">GoPay</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © 2026 NusaPlay Indonesia. Hak cipta dilindungi.
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const cards = Array.from(document.querySelectorAll('.product-card'));
+      const searchInput = document.getElementById('catalogSearch');
+      const categoryOptions = document.querySelectorAll('#categoryFilters .filter-option');
+      const genreInputs = document.querySelectorAll('#genreFilters input[type="checkbox"]');
+      const ratingOptions = document.querySelectorAll('#ratingFilters .filter-option');
+      const minPriceInput = document.getElementById('minPrice');
+      const maxPriceInput = document.getElementById('maxPrice');
+      const applyPriceButton = document.querySelector('.btn-apply-price');
+      const resetButton = document.querySelector('.btn-reset');
+      const sortSelect = document.getElementById('sortSelect');
+      const resultCount = document.getElementById('resultCount');
+      const emptyResults = document.getElementById('emptyResults');
+      const formatChips = document.querySelectorAll('.format-chips .chip');
+
+      let selectedCategory = 'all';
+      let minimumPrice = null;
+      let maximumPrice = null;
+      let minimumRating = 0;
+      let selectedFormat = '';
+
+      function setActiveOption(options, selected) {
+        options.forEach(function (option) {
+          const isActive = option === selected;
+          option.classList.toggle('active', isActive);
+          const circle = option.querySelector('.radio-circle');
+          if (circle) {
+            circle.innerHTML = isActive
+              ? '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>'
+              : '';
+          }
+        });
+      }
+
+      function applyFilters() {
+        const keyword = searchInput.value.trim().toLowerCase();
+        const selectedGenres = Array.from(genreInputs)
+          .filter(input => input.checked)
+          .map(input => input.value);
+
+        let visibleCount = 0;
+
+        cards.forEach(function (card) {
+          const title = card.querySelector('.product-title').textContent.toLowerCase();
+          const category = card.dataset.category;
+          const genres = (card.dataset.genre || '').split(' ');
+          const price = Number(card.dataset.price || 0);
+          const rating = Number(card.dataset.rating || 0);
+          const format = (card.dataset.format || '').split(' ');
+
+          const matchesKeyword = !keyword || title.includes(keyword);
+          const matchesCategory = selectedCategory === 'all' || category === selectedCategory;
+          const matchesGenre = selectedGenres.length === 0 ||
+            selectedGenres.some(genre => genres.includes(genre));
+          const matchesPrice = (minimumPrice === null || price >= minimumPrice) &&
+            (maximumPrice === null || price <= maximumPrice);
+          const matchesRating = rating >= minimumRating;
+          const matchesFormat = !selectedFormat || format.includes(selectedFormat);
+
+          const visible = matchesKeyword && matchesCategory && matchesGenre &&
+            matchesPrice && matchesRating && matchesFormat;
+
+          card.style.display = visible ? 'flex' : 'none';
+          if (visible) visibleCount++;
+        });
+
+        resultCount.textContent = visibleCount;
+        emptyResults.style.display = visibleCount === 0 ? 'block' : 'none';
+      }
+
+      categoryOptions.forEach(function (option) {
+        option.addEventListener('click', function () {
+          selectedCategory = option.dataset.category;
+          setActiveOption(categoryOptions, option);
+          applyFilters();
+        });
+      });
+
+      genreInputs.forEach(function (input) {
+        input.addEventListener('change', function () {
+          applyFilters();
+        });
+      });
+
+      ratingOptions.forEach(function (option) {
+        option.addEventListener('click', function () {
+          minimumRating = Number(option.dataset.rating);
+          setActiveOption(ratingOptions, option);
+          applyFilters();
+        });
+      });
+
+      applyPriceButton.addEventListener('click', function () {
+        const minValue = minPriceInput.value.trim();
+        const maxValue = maxPriceInput.value.trim();
+        minimumPrice = minValue === '' ? null : Math.max(0, Number(minValue));
+        maximumPrice = maxValue === '' ? null : Math.max(0, Number(maxValue));
+
+        if (minimumPrice !== null && maximumPrice !== null && minimumPrice > maximumPrice) {
+          alert('Harga minimum tidak boleh lebih besar dari harga maksimum.');
+          return;
+        }
+        applyFilters();
+      });
+
+      [minPriceInput, maxPriceInput].forEach(input => {
+        input.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter') applyPriceButton.click();
+        });
+      });
+
+      formatChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          const format = chip.dataset.format;
+          if (selectedFormat === format) {
+            selectedFormat = '';
+            chip.classList.remove('active');
+          } else {
+            selectedFormat = format;
+            formatChips.forEach(item => item.classList.remove('active'));
+            chip.classList.add('active');
+          }
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+
+      sortSelect.addEventListener('change', function () {
+        const grid = document.querySelector('.product-grid');
+        const sortedCards = cards.slice();
+
+        sortedCards.sort(function (a, b) {
+          const priceA = Number(a.dataset.price || 0);
+          const priceB = Number(b.dataset.price || 0);
+          const salesA = Number(a.dataset.sales || 0);
+          const salesB = Number(b.dataset.sales || 0);
+          const dateA = new Date(a.dataset.date || 0).getTime();
+          const dateB = new Date(b.dataset.date || 0).getTime();
+
+          switch (sortSelect.value) {
+            case 'termurah': return priceA - priceB;
+            case 'termahal': return priceB - priceA;
+            case 'terbaru': return dateB - dateA;
+            case 'terlaris':
+            default: return salesB - salesA;
+          }
+        });
+
+        sortedCards.forEach(card => grid.insertBefore(card, emptyResults));
+        applyFilters();
+      });
+
+      resetButton.addEventListener('click', function () {
+        selectedCategory = 'all';
+        minimumPrice = null;
+        maximumPrice = null;
+        minimumRating = 0;
+        selectedFormat = '';
+        searchInput.value = '';
+        minPriceInput.value = '';
+        maxPriceInput.value = '';
+        genreInputs.forEach(input => input.checked = false);
+        formatChips.forEach(chip => chip.classList.remove('active'));
+
+        const allCategory = document.querySelector('#categoryFilters [data-category="all"]');
+        const allRating = document.querySelector('#ratingFilters [data-rating="0"]');
+        setActiveOption(categoryOptions, allCategory);
+        setActiveOption(ratingOptions, allRating);
+        sortSelect.value = 'terlaris';
+        applyFilters();
+      });
+
+
+
+      // Accordion: klik judul atau panah untuk membuka/menutup grup filter.
+      document.querySelectorAll('.filter-group-header').forEach(function (header) {
+        header.setAttribute('role', 'button');
+        header.setAttribute('tabindex', '0');
+        header.setAttribute('aria-expanded', 'true');
+
+        function toggleFilterGroup() {
+          const group = header.closest('.filter-group');
+          if (!group) return;
+          const isCollapsed = group.classList.toggle('collapsed');
+          header.setAttribute('aria-expanded', String(!isCollapsed));
+        }
+
+        header.addEventListener('click', toggleFilterGroup);
+        header.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            toggleFilterGroup();
+          }
+        });
+      });
+
+
+      applyFilters();
+    });
+  </script>
+
+</body>
+</html>
