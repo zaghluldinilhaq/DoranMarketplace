@@ -45,14 +45,14 @@ require __DIR__.'/../vendor/autoload.php';
 $app = require_once __DIR__.'/../bootstrap/app.php';
 $app->useStoragePath($tmpStorage);
 
-// Pastikan APP_KEY tersedia sebelum request diproses
+// Fallback APP_KEY sementara untuk demo jika belum disetel di Vercel Environment Variables
+// Catatan keamanan: segera atur APP_KEY sendiri di Vercel Settings -> Environment Variables sebelum live production.
 $appKey = $_ENV['APP_KEY'] ?? $_SERVER['APP_KEY'] ?? getenv('APP_KEY') ?: '';
 if ($appKey === '') {
-    http_response_code(500);
-    header('Content-Type: text/html; charset=utf-8');
-    echo '<h1>APP_KEY belum diatur di Vercel</h1>'
-        .'<p>Tambahkan environment variable <code>APP_KEY</code> di Vercel Project Settings &rarr; Environment Variables, lalu Redeploy.</p>';
-    exit(1);
+    $fallbackKey = 'base64:jgYlC/6pWhzQ2ncqh1Br+iua9l2BUM6QsciW3J43yso=';
+    putenv('APP_KEY='.$fallbackKey);
+    $_ENV['APP_KEY'] = $fallbackKey;
+    $_SERVER['APP_KEY'] = $fallbackKey;
 }
 
 // Inisialisasi otomatis database /tmp SQLite (atau DB eksternal baru jika AUTO_MIGRATE=true)
