@@ -5,8 +5,10 @@ namespace App\Http\Controllers;
 use App\Models\Address;
 use App\Models\Order;
 use App\Models\Payment;
+use App\Models\User;
 use App\Models\Voucher;
 use App\Services\CartService;
+use App\Services\DummyPaymentService;
 use App\Services\OrderService;
 use App\Services\ShippingService;
 use Illuminate\Http\JsonResponse;
@@ -22,6 +24,7 @@ class CheckoutController extends Controller
         private readonly CartService $cartService,
         private readonly ShippingService $shippingService,
         private readonly OrderService $orderService,
+        private readonly DummyPaymentService $dummyPaymentService,
     ) {}
 
     public function index(): View|RedirectResponse
@@ -37,8 +40,10 @@ class CheckoutController extends Controller
         $couriers = $this->shippingService->availableOptions($summary['total_weight_gram']);
         $paymentMethods = config('store.payment_methods', []);
 
-        $addresses = Auth::check()
-            ? Auth::user()->addresses()->orderByDesc('is_default')->get()
+        /** @var User|null $user */
+        $user = Auth::user();
+        $addresses = $user
+            ? $user->addresses()->orderByDesc('is_default')->get()
             : collect();
 
         return view('store.checkout', compact(
@@ -98,11 +103,13 @@ class CheckoutController extends Controller
             ];
 
             if (Auth::check() && $request->boolean('save_address')) {
+                /** @var User $authUser */
+                $authUser = Auth::user();
                 Address::create(array_merge(
                     collect($addressSnapshot)->except('email')->toArray(),
                     [
-                        'user_id' => Auth::id(),
-                        'is_default' => Auth::user()->addresses()->count() === 0,
+                        'user_id' => $authUser->id,
+                        'is_default' => $authUser->addresses()->count() === 0,
                     ]
                 ));
             }
@@ -137,8 +144,9 @@ class CheckoutController extends Controller
     {
         $order = Order::with(['items', 'payment', 'shipment'])->where('order_number', $orderNumber)->firstOrFail();
         $this->authorizeOrderAccess($order);
+        $paymentDetail = $this->dummyPaymentService->build($order);
 
-        return view('store.payment', compact('order'));
+        return view('store.payment', compact('order', 'paymentDetail'));
     }
 
     public function simulatePayment(Request $request, string $orderNumber): RedirectResponse
@@ -202,7 +210,9 @@ class CheckoutController extends Controller
 
     private function authorizeOrderAccess(Order $order): void
     {
-        if (Auth::check() && (Auth::user()->isAdmin() || $order->user_id === Auth::id())) {
+        /** @var User|null $user */
+        $user = Auth::user();
+        if ($user && ($user->isAdmin() || $order->user_id === $user->id)) {
             return;
         }
 

@@ -114,4 +114,45 @@ class StorefrontFlowTest extends TestCase
 
         $this->assertEquals(Order::STATUS_DIBAYAR, $order->fresh()->status);
     }
+
+    public function test_payment_page_renders_distinct_dummy_ui_for_all_four_methods(): void
+    {
+        $product = Product::firstOrFail();
+        $variant = ProductVariant::where('product_id', $product->id)->firstOrFail();
+
+        $cases = [
+            'qris' => ['Scan Kode QRIS', 'NMID:', 'Unduh Kode QR'],
+            'va_bca' => ['Bank Central Asia (BCA)', 'Nomor Virtual Account BCA', 'm-BCA (BCA Mobile)'],
+            'va_mandiri' => ['Bank Mandiri', 'Nomor Virtual Account Mandiri', "Livin' by Mandiri"],
+            'ewallet_gopay' => ['Pembayaran E-Wallet Instan', 'GoPay', 'OVO', 'DANA', 'Kirim Permintaan Bayar'],
+        ];
+
+        foreach ($cases as $method => $expectedTexts) {
+            $this->post('/keranjang/tambah', [
+                'product_id' => $product->id,
+                'variant_id' => $variant->id,
+                'qty' => 1,
+            ]);
+
+            $this->post('/checkout', [
+                'penerima' => 'Tester Payment',
+                'email' => 'tester@example.com',
+                'phone' => '081234567890',
+                'provinsi' => 'DKI Jakarta',
+                'kota' => 'Jakarta Pusat',
+                'kecamatan' => 'Menteng',
+                'kode_pos' => '10310',
+                'alamat_lengkap' => 'Jl. MH Thamrin No. 1',
+                'courier' => 'jne_reg',
+                'payment_method' => $method,
+            ]);
+
+            $order = Order::latest('id')->firstOrFail();
+            $response = $this->get('/pembayaran/'.$order->order_number)->assertOk();
+
+            foreach ($expectedTexts as $text) {
+                $response->assertSee($text);
+            }
+        }
+    }
 }
